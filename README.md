@@ -1,7 +1,7 @@
 # <img src="images/icon.png" width="34" height="34" alt="DOS Icon" valign="middle" style="vertical-align: middle; border-radius: 6px;" /> DOS — 1v1 Tabletop Card Arena
 
 <p align="left">
-  <img src="https://img.shields.io/badge/MULTIPLAYER-ONLINE_1v1_%26_PASS_%26_PLAY-10B981?style=for-the-badge&logo=webrtc&logoColor=white" alt="Multiplayer" />
+  <img src="https://img.shields.io/badge/MULTIPLAYER-ONLINE_1v1_%26_PASS_%26_PLAY-10B981?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPGNpcmNsZSBjeD0iOSIgY3k9IjgiIHI9IjMuNSIvPjxwYXRoIGQ9Ik0yIDIwYTcgNiAwIDAgMSAxNCAwSDJ6Ii8%2BPGNpcmNsZSBjeD0iMTYuNSIgY3k9IjkiIHI9IjIuNyIvPjxwYXRoIGQ9Ik0xNy4zIDIwSDIyYTUuNSA1IDAgMCAwLTUuNy01Yy45IDEuNCAxLjEgMy4xIDEgNXoiLz48L3N2Zz4=" alt="Multiplayer" />
   <img src="https://img.shields.io/badge/THEME-LIQUID_GLASS_%26_CASINO_FELT-007ACC?style=for-the-badge&logo=snowflake&logoColor=white" alt="Theme" />
   <img src="https://img.shields.io/badge/PLATFORM-WEB_%2F_HTML5_%26_CSS3-73A800?style=for-the-badge&logo=html5&logoColor=white" alt="Platform" />
   <img src="https://img.shields.io/badge/AUDIO-PROCEDURAL_WEB_AUDIO-E65C00?style=for-the-badge&logo=soundcharts&logoColor=white" alt="Audio" />
