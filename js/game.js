@@ -89,8 +89,11 @@
   const ICONS = {
     soundOn: `<svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`,
     soundOff: `<svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`,
+    botAvatar: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line><path d="M9 19h6"></path></svg>`,
+    humanAvatar: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`,
     trophy: `<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2"></path><path d="M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"></path><path d="M6 3h12v7a6 6 0 0 1-12 0V3z"></path><path d="M12 16v4"></path><path d="M8 21h8"></path></svg>`,
     robotLoss: `<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#F87171" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="15" x2="10" y2="17"></line><line x1="10" y1="15" x2="8" y2="17"></line><line x1="14" y1="15" x2="16" y2="17"></line><line x1="16" y1="15" x2="14" y2="17"></line><path d="M9 19h6"></path></svg>`,
+    humanLoss: `<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#F87171" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`,
     sparkle: `<svg class="btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="vertical-align: middle; margin-right: 3px;"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"></path></svg>`,
     check: `<svg class="btn-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle; margin-right: 3px;"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
     stagedCheck: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`
@@ -98,6 +101,8 @@
 
   // --- DOM References ---
   const dom = {
+    gameModeSelect: document.getElementById("gameModeSelect"),
+    botDifficultyWrap: document.getElementById("botDifficultyWrap"),
     difficultySelect: document.getElementById("difficultySelect"),
     matchGoalSelect: document.getElementById("matchGoalSelect"),
     bgThemeSelect: document.getElementById("bgThemeSelect"),
@@ -108,6 +113,17 @@
     rulesBtn: document.getElementById("rulesBtn"),
     newGameBtn: document.getElementById("newGameBtn"),
 
+    mpHeaderPill: document.getElementById("mpHeaderPill"),
+    mpStatusDot: document.getElementById("mpStatusDot"),
+    mpRoomBadge: document.getElementById("mpRoomBadge"),
+    mpCopyLinkQuickBtn: document.getElementById("mpCopyLinkQuickBtn"),
+    mpOpenLobbyBtn: document.getElementById("mpOpenLobbyBtn"),
+    mpCancelQuickBtn: document.getElementById("mpCancelQuickBtn"),
+
+    botAvatar: document.getElementById("botAvatar"),
+    humanAvatar: document.getElementById("humanAvatar"),
+    botName: document.getElementById("botName"),
+    humanName: document.getElementById("humanName"),
     botTurnChip: document.getElementById("botTurnChip"),
     humanTurnChip: document.getElementById("humanTurnChip"),
     botScorePill: document.getElementById("botScorePill"),
@@ -121,9 +137,12 @@
     turnBanner: document.getElementById("turnBanner"),
     lastActionText: document.getElementById("lastActionText"),
 
+    opponentZoneLabel: document.getElementById("opponentZoneLabel"),
+    playerZoneLabel: document.getElementById("playerZoneLabel"),
     botHand: document.getElementById("botHand"),
     botShoutBadge: document.getElementById("botShoutBadge"),
     catchBotBtn: document.getElementById("catchBotBtn"),
+    catchBotLabel: document.getElementById("catchBotLabel"),
 
     drawPileBtn: document.getElementById("drawPileBtn"),
     drawCountBadge: document.getElementById("drawCountBadge"),
@@ -152,42 +171,75 @@
     rulesModal: document.getElementById("rulesModal"),
     closeRulesBtn: document.getElementById("closeRulesBtn"),
     toastContainer: document.getElementById("toastContainer"),
+
+    multiplayerModal: document.getElementById("multiplayerModal"),
+    closeMpModalBtn: document.getElementById("closeMpModalBtn"),
+    mpNameInput: document.getElementById("mpNameInput"),
+    mpCreateRoomBtn: document.getElementById("mpCreateRoomBtn"),
+    mpCreatedRoomBox: document.getElementById("mpCreatedRoomBox"),
+    mpRoomCodeText: document.getElementById("mpRoomCodeText"),
+    mpCopyCodeBtn: document.getElementById("mpCopyCodeBtn"),
+    mpCopyLinkBtn: document.getElementById("mpCopyLinkBtn"),
+    mpHostStatus: document.getElementById("mpHostStatus"),
+    mpCancelRoomBtn: document.getElementById("mpCancelRoomBtn"),
+    mpJoinCodeInput: document.getElementById("mpJoinCodeInput"),
+    mpJoinRoomBtn: document.getElementById("mpJoinRoomBtn"),
+    mpCancelJoinBtn: document.getElementById("mpCancelJoinBtn"),
+    mpJoinStatus: document.getElementById("mpJoinStatus"),
+    mpBackToBotBtn: document.getElementById("mpBackToBotBtn"),
+
+    passDeviceModal: document.getElementById("passDeviceModal"),
+    passDeviceTitle: document.getElementById("passDeviceTitle"),
+    passDeviceSubtitle: document.getElementById("passDeviceSubtitle"),
+    revealHandBtn: document.getElementById("revealHandBtn"),
   };
 
   // --- Game State ---
   const state = {
+    playMode: "bot", // "bot" | "online" | "local"
     difficulty: "casual", // "casual" | "smart" | "ruthless"
     matchGoal: 200, // 200 | "single"
     gameToken: 0,
 
-    humanScore: 0,
-    botScore: 0,
+    scores: { p1: 0, p2: 0 },
+    names: { p1: "You", p2: "DOS-Bot" },
     roundNumber: 1,
 
     drawPile: [],
     discardPile: [],
-    humanHand: [],
-    botHand: [],
+    hands: { p1: [], p2: [] },
+    remoteOppCount: 0,
     selectedIds: [],
 
-    turn: "human", // "human" | "bot"
-    phase: "play", // "play" | "placeBonus" | "awaitWildNum" | "bot" | "roundOver"
+    turn: "p1", // "p1" | "p2"
+    phase: "play", // "play" | "placeBonus" | "awaitWildNum" | "awaitBonusWildNum" | "passDevice" | "bot" | "roundOver"
     hasDrawnThisTurn: false,
     newlyDrawnCardId: null,
 
-    humanSaidShout: false,
-    botSaidShout: false,
-    botVulnerableShout: false,
+    saidShout: { p1: false, p2: false },
+    vulnerableShout: { p1: false, p2: false },
     shoutGraceActive: false,
 
     lastAction: "",
+    roundResult: null,
 
     dos: {
       centerRow: [],
       stagedMatches: [], // { centerId, playedCards: [...], matchType, colorBonus, doubleColorBonus }
       bonusesRemaining: 0,
-      pendingWildCard: null,
-      pendingWildResolver: null,
+      pendingCenterWildIds: [],
+      bonusWildCardId: null,
+    },
+
+    mp: {
+      peer: null,
+      conn: null,
+      role: null, // "host" | "guest" | null
+      roomCode: "",
+      status: "idle", // "idle" | "connecting" | "waiting" | "connected" | "disconnected"
+      localName: "Player",
+      attemptToken: 0,
+      connectTimeout: null,
     },
   };
 
@@ -427,10 +479,532 @@
     return false;
   }
 
+  // --- Mode & Viewer Helpers ---
+  function getViewerSide() {
+    if (state.playMode === "local") return state.turn;
+    if (state.playMode === "online" && state.mp.role === "guest") return "p2";
+    return "p1";
+  }
+
+  function otherSide(side) {
+    return side === "p1" ? "p2" : "p1";
+  }
+
+  function isRemoteGuest() {
+    return state.playMode === "online" && state.mp.role === "guest";
+  }
+
+  function isOnlineWaiting() {
+    return state.playMode === "online" && state.mp.status !== "connected";
+  }
+
+  function playSfxAndSync(soundName) {
+    if (sfx[soundName]) sfx[soundName]();
+    if (state.playMode === "online" && state.mp.role === "host" && state.mp.conn && state.mp.conn.open) {
+      try {
+        state.mp.conn.send({ type: "sfx", sound: soundName });
+      } catch (_) {}
+    }
+  }
+
+  function toastAndSync(msg, variant = "normal") {
+    showToast(msg, variant);
+    if (state.playMode === "online" && state.mp.role === "host" && state.mp.conn && state.mp.conn.open) {
+      try {
+        state.mp.conn.send({ type: "toast", msg, variant });
+      } catch (_) {}
+    }
+  }
+
+  // --- PeerJS Online 1v1 Networking ---
+  let peerJsLoadPromise = null;
+  function loadPeerJs() {
+    if (typeof window.Peer !== "undefined") return Promise.resolve();
+    if (peerJsLoadPromise) return peerJsLoadPromise;
+
+    const loadScript = (src) =>
+      new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error(`Failed to load ${src}`));
+        document.head.appendChild(s);
+      });
+
+    peerJsLoadPromise = loadScript("https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js")
+      .catch(() => loadScript("https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"));
+    return peerJsLoadPromise;
+  }
+
+  function generateRoomCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let code = "";
+    for (let i = 0; i < 6; i++) {
+      code += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return code;
+  }
+
+  function getInviteUrl(code) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("room", code);
+    return url.toString();
+  }
+
+  function cleanupOnlineConnection() {
+    state.mp.attemptToken += 1;
+    if (state.mp.connectTimeout) {
+      clearTimeout(state.mp.connectTimeout);
+      state.mp.connectTimeout = null;
+    }
+    if (state.mp.conn) {
+      try { state.mp.conn.close(); } catch (_) {}
+      state.mp.conn = null;
+    }
+    if (state.mp.peer) {
+      try { state.mp.peer.destroy(); } catch (_) {}
+      state.mp.peer = null;
+    }
+    state.mp.role = null;
+    state.mp.roomCode = "";
+    state.mp.status = "idle";
+  }
+
+  function cancelOnlineLobby(toastMsg = "Lobby cancelled.") {
+    cleanupOnlineConnection();
+
+    if (dom.mpCreatedRoomBox) dom.mpCreatedRoomBox.classList.add("hidden");
+    if (dom.mpRoomCodeText) dom.mpRoomCodeText.textContent = "------";
+    if (dom.mpHostStatus) {
+      dom.mpHostStatus.className = "mp-status-text";
+      dom.mpHostStatus.textContent = "";
+    }
+    if (dom.mpCreateRoomBtn) dom.mpCreateRoomBtn.disabled = false;
+
+    if (dom.mpJoinRoomBtn) dom.mpJoinRoomBtn.disabled = false;
+    if (dom.mpCancelJoinBtn) dom.mpCancelJoinBtn.classList.add("hidden");
+    if (dom.mpJoinStatus) {
+      dom.mpJoinStatus.className = "mp-status-text";
+      dom.mpJoinStatus.textContent = "";
+    }
+
+    if (state.playMode === "online") {
+      state.names = { p1: state.mp.localName || "Player 1", p2: "Opponent" };
+      state.scores = { p1: 0, p2: 0 };
+      state.hands = { p1: [], p2: [] };
+      state.dos.centerRow = [];
+      state.dos.stagedMatches = [];
+      state.remoteOppCount = 0;
+      state.roundResult = null;
+      dom.roundOverModal.classList.add("hidden");
+      dom.wildNumModal.classList.add("hidden");
+      setLastAction("Lobby cancelled. Create or join a room when ready.");
+      render();
+    }
+
+    if (toastMsg) {
+      showToast(toastMsg);
+    }
+  }
+
+  function buildSnapshotForGuest() {
+    return {
+      matchGoal: state.matchGoal,
+      scores: { ...state.scores },
+      names: { ...state.names },
+      roundNumber: state.roundNumber,
+      drawPileCount: state.drawPile.length,
+      guestHand: state.hands.p2,
+      hostCardCount: state.hands.p1.length,
+      turn: state.turn,
+      phase: state.phase,
+      hasDrawnThisTurn: state.hasDrawnThisTurn,
+      newlyDrawnCardId: state.newlyDrawnCardId,
+      saidShout: { ...state.saidShout },
+      vulnerableShout: { ...state.vulnerableShout },
+      lastAction: state.lastAction,
+      roundResult: state.roundResult,
+      dos: {
+        centerRow: state.dos.centerRow,
+        stagedMatches: state.dos.stagedMatches,
+        bonusesRemaining: state.dos.bonusesRemaining,
+        pendingCenterWildIds: state.dos.pendingCenterWildIds,
+        bonusWildCardId: state.dos.bonusWildCardId,
+      },
+    };
+  }
+
+  function syncStateToGuest() {
+    if (state.playMode !== "online" || state.mp.role !== "host") return;
+    if (!state.mp.conn || !state.mp.conn.open) return;
+    try {
+      state.mp.conn.send({ type: "state_sync", snapshot: buildSnapshotForGuest() });
+    } catch (_) {}
+  }
+
+  function applyGuestSnapshot(snap) {
+    state.matchGoal = snap.matchGoal;
+    if (dom.matchGoalSelect) {
+      dom.matchGoalSelect.value = snap.matchGoal === 200 ? "200" : "single";
+      dom.matchGoalSelect.dispatchEvent(new Event("sync-ui"));
+    }
+    state.scores = snap.scores;
+    state.names = snap.names;
+    state.roundNumber = snap.roundNumber;
+    state.drawPile = new Array(snap.drawPileCount);
+    state.hands.p2 = snap.guestHand || [];
+    state.remoteOppCount = snap.hostCardCount || 0;
+    state.turn = snap.turn;
+    state.phase = snap.phase;
+    state.hasDrawnThisTurn = snap.hasDrawnThisTurn;
+    state.newlyDrawnCardId = snap.newlyDrawnCardId;
+    state.saidShout = snap.saidShout;
+    state.vulnerableShout = snap.vulnerableShout;
+    state.lastAction = snap.lastAction;
+    dom.lastActionText.textContent = snap.lastAction;
+    state.roundResult = snap.roundResult;
+
+    state.dos.centerRow = snap.dos.centerRow || [];
+    state.dos.stagedMatches = snap.dos.stagedMatches || [];
+    state.dos.bonusesRemaining = snap.dos.bonusesRemaining || 0;
+    state.dos.pendingCenterWildIds = snap.dos.pendingCenterWildIds || [];
+    state.dos.bonusWildCardId = snap.dos.bonusWildCardId || null;
+
+    // Prune local selection IDs that are no longer in guest's hand
+    const handIds = new Set(state.hands.p2.map((c) => c.id));
+    state.selectedIds = state.selectedIds.filter((id) => handIds.has(id));
+
+    if (state.phase === "roundOver" && state.roundResult) {
+      showRoundOverModal(state.roundResult);
+    } else {
+      dom.roundOverModal.classList.add("hidden");
+    }
+
+    render();
+  }
+
+  function sendGuestAction(kind, payload = {}) {
+    if (!state.mp.conn || !state.mp.conn.open) {
+      showToast("Not connected to host.", "warn");
+      return;
+    }
+    try {
+      state.mp.conn.send({ type: "action", kind, ...payload });
+    } catch (_) {
+      showToast("Failed to send move to host.", "warn");
+    }
+  }
+
+  function handleRemoteGuestAction(msg) {
+    if (state.playMode !== "online" || state.mp.role !== "host") return;
+    const guestSide = "p2";
+
+    switch (msg.kind) {
+      case "stageMatch":
+        if (state.turn === guestSide && state.phase === "play") {
+          stageDosMatch(msg.centerId, msg.cardIds, guestSide);
+        }
+        break;
+      case "undoStage":
+        if (state.turn === guestSide && state.phase === "play") {
+          undoLastStagedMatch(guestSide);
+        }
+        break;
+      case "draw":
+        if (state.turn === guestSide && state.phase === "play") {
+          handleDrawClick(guestSide);
+        }
+        break;
+      case "endTurn":
+        if (state.turn === guestSide && state.phase === "play") {
+          endDosTurn(guestSide);
+        }
+        break;
+      case "placeBonus":
+        if (state.turn === guestSide && state.phase === "placeBonus") {
+          placeBonusCard(msg.cardId, guestSide);
+        }
+        break;
+      case "chooseWildNum":
+        if (state.turn === guestSide && (state.phase === "awaitWildNum" || state.phase === "awaitBonusWildNum")) {
+          handleWildNumberChoice(msg.value, guestSide);
+        }
+        break;
+      case "shout":
+        handleShout(guestSide);
+        break;
+      case "catch":
+        handleCatch(guestSide);
+        break;
+      case "nextRound":
+        if (state.phase === "roundOver") {
+          advanceAfterRoundOver();
+        }
+        break;
+      case "newMatch":
+        startNewMatch();
+        break;
+      default:
+        break;
+    }
+  }
+
+  async function hostOnlineRoom() {
+    const rawNick = (dom.mpNameInput?.value || "").trim();
+    const nick = rawNick && rawNick !== "Player" ? rawNick : "Player 1";
+    state.mp.localName = nick;
+    if (rawNick && rawNick !== "Player") {
+      try { localStorage.setItem("dos_player_name", nick); } catch (_) {}
+    }
+
+    cleanupOnlineConnection();
+    const myAttempt = state.mp.attemptToken;
+    state.mp.role = "host";
+    state.mp.status = "connecting";
+    const code = generateRoomCode();
+    state.mp.roomCode = code;
+
+    dom.mpCreatedRoomBox.classList.remove("hidden");
+    dom.mpRoomCodeText.textContent = code;
+    dom.mpHostStatus.className = "mp-status-text";
+    dom.mpHostStatus.textContent = "Connecting to PeerJS network...";
+    dom.mpCreateRoomBtn.disabled = true;
+    render();
+
+    try {
+      await loadPeerJs();
+      if (myAttempt !== state.mp.attemptToken) return;
+      const peer = new window.Peer(`unodos-arena-${code}`);
+      state.mp.peer = peer;
+
+      peer.on("open", () => {
+        if (myAttempt !== state.mp.attemptToken) return;
+        state.mp.status = "waiting";
+        dom.mpHostStatus.textContent = "Waiting for friend to join...";
+        dom.mpCreateRoomBtn.disabled = false;
+        render();
+      });
+
+      peer.on("connection", (conn) => {
+        if (myAttempt !== state.mp.attemptToken) {
+          try { conn.close(); } catch (_) {}
+          return;
+        }
+        if (state.mp.conn && state.mp.conn.open) {
+          conn.on("open", () => {
+            conn.send({ type: "roomFull" });
+            setTimeout(() => { try { conn.close(); } catch (_) {} }, 200);
+          });
+          return;
+        }
+
+        state.mp.conn = conn;
+        conn.on("data", (data) => {
+          if (myAttempt !== state.mp.attemptToken || !data || typeof data !== "object") return;
+          if (data.type === "hello") {
+            state.mp.status = "connected";
+            state.names.p1 = state.mp.localName;
+            const incomingName = (data.name || "").trim() || "Player 2";
+            state.names.p2 = incomingName === state.names.p1 ? `${incomingName} (2)` : incomingName;
+            dom.mpHostStatus.className = "mp-status-text ok";
+            dom.mpHostStatus.textContent = `${state.names.p2} joined! Starting match...`;
+            dom.multiplayerModal.classList.add("hidden");
+            showToast(`${state.names.p2} connected!`, "gold");
+            startNewMatch();
+          } else if (data.type === "action") {
+            handleRemoteGuestAction(data);
+          }
+        });
+
+        conn.on("close", () => {
+          if (myAttempt !== state.mp.attemptToken) return;
+          if (state.playMode === "online" && state.mp.conn === conn) {
+            state.mp.status = "disconnected";
+            state.mp.conn = null;
+            showToast("Opponent disconnected.", "warn");
+            setLastAction("Opponent disconnected. Open Lobby to start a new room.");
+            render();
+          }
+        });
+
+        conn.on("error", () => {
+          if (myAttempt !== state.mp.attemptToken) return;
+          showToast("Connection error with opponent.", "warn");
+        });
+      });
+
+      peer.on("error", (err) => {
+        if (myAttempt !== state.mp.attemptToken) return;
+        dom.mpCreateRoomBtn.disabled = false;
+        dom.mpHostStatus.className = "mp-status-text err";
+        dom.mpHostStatus.textContent = `Room error: ${err?.type || err?.message || "unable to host"}`;
+        state.mp.status = "disconnected";
+        render();
+      });
+    } catch (err) {
+      if (myAttempt !== state.mp.attemptToken) return;
+      dom.mpCreateRoomBtn.disabled = false;
+      dom.mpHostStatus.className = "mp-status-text err";
+      dom.mpHostStatus.textContent = "Could not load PeerJS (check internet connection).";
+      state.mp.status = "disconnected";
+      render();
+    }
+  }
+
+  async function joinOnlineRoom(rawCode) {
+    const code = (rawCode || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (code.length < 4) {
+      dom.mpJoinStatus.className = "mp-status-text err";
+      dom.mpJoinStatus.textContent = "Please enter a valid Room Code.";
+      return;
+    }
+
+    const rawNick = (dom.mpNameInput?.value || "").trim();
+    const nick = rawNick && rawNick !== "Player" ? rawNick : "Player 2";
+    state.mp.localName = nick;
+    if (rawNick && rawNick !== "Player") {
+      try { localStorage.setItem("dos_player_name", nick); } catch (_) {}
+    }
+
+    cleanupOnlineConnection();
+    const myAttempt = state.mp.attemptToken;
+    state.mp.role = "guest";
+    state.mp.roomCode = code;
+    state.mp.status = "connecting";
+
+    dom.mpJoinRoomBtn.disabled = true;
+    if (dom.mpCancelJoinBtn) dom.mpCancelJoinBtn.classList.remove("hidden");
+    dom.mpJoinStatus.className = "mp-status-text";
+    dom.mpJoinStatus.textContent = `Connecting to room ${code}...`;
+    render();
+
+    try {
+      await loadPeerJs();
+      if (myAttempt !== state.mp.attemptToken) return;
+      const peer = new window.Peer();
+      state.mp.peer = peer;
+
+      peer.on("open", () => {
+        if (myAttempt !== state.mp.attemptToken) return;
+        const conn = peer.connect(`unodos-arena-${code}`, { reliable: true });
+        state.mp.conn = conn;
+
+        state.mp.connectTimeout = setTimeout(() => {
+          if (myAttempt !== state.mp.attemptToken) return;
+          if (state.mp.status !== "connected") {
+            dom.mpJoinRoomBtn.disabled = false;
+            if (dom.mpCancelJoinBtn) dom.mpCancelJoinBtn.classList.add("hidden");
+            dom.mpJoinStatus.className = "mp-status-text err";
+            dom.mpJoinStatus.textContent = `Timed out finding room ${code}. Verify code & host.`;
+            state.mp.status = "disconnected";
+            render();
+          }
+        }, 12000);
+
+        conn.on("open", () => {
+          if (myAttempt !== state.mp.attemptToken) return;
+          if (state.mp.connectTimeout) {
+            clearTimeout(state.mp.connectTimeout);
+            state.mp.connectTimeout = null;
+          }
+          state.mp.status = "connected";
+          dom.mpJoinRoomBtn.disabled = false;
+          if (dom.mpCancelJoinBtn) dom.mpCancelJoinBtn.classList.add("hidden");
+          dom.mpJoinStatus.className = "mp-status-text ok";
+          dom.mpJoinStatus.textContent = "Connected! Syncing table...";
+          conn.send({ type: "hello", name: state.mp.localName });
+          dom.multiplayerModal.classList.add("hidden");
+          showToast(`Joined room ${code}!`, "gold");
+          render();
+        });
+
+        conn.on("data", (data) => {
+          if (myAttempt !== state.mp.attemptToken || !data || typeof data !== "object") return;
+          if (data.type === "state_sync") {
+            applyGuestSnapshot(data.snapshot);
+          } else if (data.type === "toast") {
+            showToast(data.msg, data.variant);
+          } else if (data.type === "sfx" && sfx[data.sound]) {
+            sfx[data.sound]();
+          } else if (data.type === "roomFull") {
+            if (state.mp.connectTimeout) {
+              clearTimeout(state.mp.connectTimeout);
+              state.mp.connectTimeout = null;
+            }
+            state.mp.status = "disconnected";
+            dom.mpJoinRoomBtn.disabled = false;
+            if (dom.mpCancelJoinBtn) dom.mpCancelJoinBtn.classList.add("hidden");
+            dom.mpJoinStatus.className = "mp-status-text err";
+            dom.mpJoinStatus.textContent = "That room already has 2 players.";
+            dom.multiplayerModal.classList.remove("hidden");
+            render();
+          }
+        });
+
+        conn.on("close", () => {
+          if (myAttempt !== state.mp.attemptToken) return;
+          if (state.mp.connectTimeout) {
+            clearTimeout(state.mp.connectTimeout);
+            state.mp.connectTimeout = null;
+          }
+          if (state.playMode === "online" && state.mp.conn === conn) {
+            state.mp.status = "disconnected";
+            state.mp.conn = null;
+            if (dom.mpCancelJoinBtn) dom.mpCancelJoinBtn.classList.add("hidden");
+            showToast("Disconnected from host.", "warn");
+            setLastAction("Host disconnected. Open Lobby to join another room.");
+            render();
+          }
+        });
+
+        conn.on("error", () => {
+          if (myAttempt !== state.mp.attemptToken) return;
+          if (state.mp.connectTimeout) {
+            clearTimeout(state.mp.connectTimeout);
+            state.mp.connectTimeout = null;
+          }
+          dom.mpJoinRoomBtn.disabled = false;
+          if (dom.mpCancelJoinBtn) dom.mpCancelJoinBtn.classList.add("hidden");
+          dom.mpJoinStatus.className = "mp-status-text err";
+          dom.mpJoinStatus.textContent = "Could not connect to room.";
+        });
+      });
+
+      peer.on("error", (err) => {
+        if (myAttempt !== state.mp.attemptToken) return;
+        if (state.mp.connectTimeout) {
+          clearTimeout(state.mp.connectTimeout);
+          state.mp.connectTimeout = null;
+        }
+        dom.mpJoinRoomBtn.disabled = false;
+        if (dom.mpCancelJoinBtn) dom.mpCancelJoinBtn.classList.add("hidden");
+        dom.mpJoinStatus.className = "mp-status-text err";
+        dom.mpJoinStatus.textContent =
+          err?.type === "peer-unavailable"
+            ? `Room ${code} not found. Check the code.`
+            : `Connection error: ${err?.type || "failed"}`;
+        state.mp.status = "disconnected";
+        render();
+      });
+    } catch (_) {
+      if (myAttempt !== state.mp.attemptToken) return;
+      dom.mpJoinRoomBtn.disabled = false;
+      if (dom.mpCancelJoinBtn) dom.mpCancelJoinBtn.classList.add("hidden");
+      dom.mpJoinStatus.className = "mp-status-text err";
+      dom.mpJoinStatus.textContent = "Could not load PeerJS (check internet connection).";
+      state.mp.status = "disconnected";
+      render();
+    }
+  }
+
   // --- Game / Round Lifecycle ---
   function startNewMatch() {
-    state.humanScore = 0;
-    state.botScore = 0;
+    if (isRemoteGuest()) {
+      sendGuestAction("newMatch");
+      return;
+    }
+    state.scores = { p1: 0, p2: 0 };
     state.roundNumber = 1;
     startRound();
   }
@@ -440,25 +1014,33 @@
     state.selectedIds = [];
     state.hasDrawnThisTurn = false;
     state.newlyDrawnCardId = null;
-    state.humanSaidShout = false;
-    state.botSaidShout = false;
-    state.botVulnerableShout = false;
+    state.saidShout = { p1: false, p2: false };
+    state.vulnerableShout = { p1: false, p2: false };
     state.shoutGraceActive = false;
-    state.turn = "human";
-    state.phase = "play";
+    state.roundResult = null;
+    dom.roundOverModal.classList.add("hidden");
+    dom.wildNumModal.classList.add("hidden");
+
+    if (state.playMode === "bot") {
+      state.names = { p1: "You", p2: "DOS-Bot" };
+    } else if (state.playMode === "local") {
+      state.names = { p1: "Player 1", p2: "Player 2" };
+    }
+
+    state.turn = "p1";
+    state.phase = state.playMode === "local" ? "passDevice" : "play";
 
     state.dos.centerRow = [];
     state.dos.stagedMatches = [];
     state.dos.bonusesRemaining = 0;
-    state.dos.pendingWildCard = null;
-    state.dos.pendingWildResolver = null;
+    state.dos.pendingCenterWildIds = [];
+    state.dos.bonusWildCardId = null;
 
     state.drawPile = buildDosDeck();
     state.discardPile = [];
-    state.humanHand = [];
-    state.botHand = [];
-    drawCards(state.humanHand, 7);
-    drawCards(state.botHand, 7);
+    state.hands = { p1: [], p2: [] };
+    drawCards(state.hands.p1, 7);
+    drawCards(state.hands.p2, 7);
 
     // Flip 2 number cards for initial Center Row
     const heldAside = [];
@@ -477,8 +1059,13 @@
     }
     setLastAction(`Round ${state.roundNumber} started! Match Center Row piles by number.`);
 
-    sortHand(state.humanHand);
+    sortHand(state.hands.p1);
+    if (state.playMode !== "bot") {
+      sortHand(state.hands.p2);
+    }
+
     render();
+    syncStateToGuest();
   }
 
   function sortHand(hand) {
@@ -495,13 +1082,20 @@
     });
   }
 
-  // --- Human Actions: DOS ---
+  // --- Player Actions: DOS ---
   function toggleHumanCardSelection(cardId) {
-    if (state.turn !== "human" || state.phase === "bot" || state.phase === "roundOver") return;
+    if (isOnlineWaiting()) return;
+    const mySide = getViewerSide();
+    if (state.turn !== mySide) return;
+    if (state.phase === "bot" || state.phase === "roundOver" || state.phase === "passDevice") return;
 
     // Clicking a card during Color Match Bonus places it into Center Row
     if (state.phase === "placeBonus") {
-      placeBonusCard(cardId);
+      if (isRemoteGuest()) {
+        sendGuestAction("placeBonus", { cardId });
+      } else {
+        placeBonusCard(cardId, mySide);
+      }
       return;
     }
 
@@ -521,27 +1115,42 @@
     render();
   }
 
-  function stageDosMatch(centerId) {
-    if (state.turn !== "human" || state.phase !== "play") return;
+  function stageDosMatch(centerId, forcedCardIds = null, actingSide = getViewerSide()) {
+    if (isOnlineWaiting()) return;
+    if (state.turn !== actingSide || state.phase !== "play") return;
     if (state.dos.stagedMatches.some((m) => m.centerId === centerId)) return;
+
+    const cardIdsToUse = forcedCardIds || [...state.selectedIds];
+
+    if (isRemoteGuest() && !forcedCardIds) {
+      const centerCard = state.dos.centerRow.find((c) => c.id === centerId);
+      const localSelected = cardIdsToUse
+        .map((id) => state.hands.p2.find((c) => c.id === id))
+        .filter(Boolean);
+      if (!centerCard || !evaluateDosMatch(localSelected, centerCard)) return;
+      state.selectedIds = [];
+      sendGuestAction("stageMatch", { centerId, cardIds: cardIdsToUse });
+      render();
+      return;
+    }
 
     const centerCard = state.dos.centerRow.find((c) => c.id === centerId);
     if (!centerCard) return;
 
-    const selectedCards = state.selectedIds
-      .map((id) => state.humanHand.find((c) => c.id === id))
+    const hand = state.hands[actingSide];
+    const selectedCards = cardIdsToUse
+      .map((id) => hand.find((c) => c.id === id))
       .filter(Boolean);
 
     const match = evaluateDosMatch(selectedCards, centerCard);
     if (!match) return;
 
-    // Clear bot vulnerability once human acts
-    state.botVulnerableShout = false;
+    // Clear opponent vulnerability once active player takes an action
+    state.vulnerableShout[otherSide(actingSide)] = false;
 
-    // Remove played cards from humanHand
     for (const sc of selectedCards) {
-      const hIdx = state.humanHand.findIndex((c) => c.id === sc.id);
-      if (hIdx !== -1) state.humanHand.splice(hIdx, 1);
+      const hIdx = hand.findIndex((c) => c.id === sc.id);
+      if (hIdx !== -1) hand.splice(hIdx, 1);
     }
 
     state.dos.stagedMatches.push({
@@ -552,109 +1161,144 @@
       doubleColorBonus: match.doubleColorBonus,
     });
 
-    state.selectedIds = [];
-    if (state.humanHand.length !== 2) {
-      state.humanSaidShout = false;
+    if (!forcedCardIds) {
+      state.selectedIds = [];
+    }
+    if (hand.length !== 2) {
+      state.saidShout[actingSide] = false;
     }
 
     if (match.colorBonus) {
-      sfx.bonus();
-      showToast(
-        match.doubleColorBonus ? "Double Color Bonus! (+1 Center, Bot +1)" : "Color Match Bonus! (+1 Center)",
+      playSfxAndSync("bonus");
+      toastAndSync(
+        match.doubleColorBonus ? "Double Color Bonus! (+1 Center, Opp +1)" : "Color Match Bonus! (+1 Center)",
         "gold"
       );
     } else {
-      sfx.play();
+      playSfxAndSync("play");
     }
 
     const playedNames = selectedCards.map(cardShortName).join(" + ");
-    setLastAction(`Staged ${playedNames} on ${cardShortName(centerCard)}.`);
+    setLastAction(`${state.names[actingSide]} staged ${playedNames} on ${cardShortName(centerCard)}.`);
 
-    // If human emptied hand with this match, resolve immediately as a win!
-    if (state.humanHand.length === 0) {
-      endDosHumanTurn();
+    if (hand.length === 0) {
+      endDosTurn(actingSide);
       return;
     }
 
     render();
+    syncStateToGuest();
   }
 
-  function undoLastStagedMatch() {
-    if (state.turn !== "human" || state.phase !== "play" || state.dos.stagedMatches.length === 0) return;
+  function undoLastStagedMatch(actingSide = getViewerSide()) {
+    if (isOnlineWaiting()) return;
+    if (isRemoteGuest()) {
+      sendGuestAction("undoStage");
+      return;
+    }
+    if (state.turn !== actingSide || state.phase !== "play" || state.dos.stagedMatches.length === 0) return;
+
     const last = state.dos.stagedMatches.pop();
-    state.humanHand.push(...last.playedCards);
+    state.hands[actingSide].push(...last.playedCards);
     state.selectedIds = [];
-    if (state.humanHand.length !== 2) {
-      state.humanSaidShout = false;
+    if (state.hands[actingSide].length !== 2) {
+      state.saidShout[actingSide] = false;
     }
-    sfx.click();
-    setLastAction("Undid last staged match.");
+    playSfxAndSync("click");
+    setLastAction(`${state.names[actingSide]} undid last staged match.`);
     render();
+    syncStateToGuest();
   }
 
-  function promptWildNumberForCenter(card) {
-    return new Promise((resolve) => {
-      state.phase = "awaitWildNum";
-      state.dos.pendingWildCard = card;
-      state.dos.pendingWildResolver = resolve;
-      dom.wildNumGrid.innerHTML = "";
-      for (let n = 1; n <= 10; n++) {
-        const btn = document.createElement("button");
-        btn.className = "num-choice-btn";
-        btn.textContent = String(n);
-        btn.addEventListener("click", () => {
-          card.assignedValue = n;
-          dom.wildNumModal.classList.add("hidden");
-          state.dos.pendingWildCard = null;
-          const res = state.dos.pendingWildResolver;
-          state.dos.pendingWildResolver = null;
-          sfx.click();
-          res(n);
-        });
-        dom.wildNumGrid.appendChild(btn);
-      }
-      dom.wildNumModal.classList.remove("hidden");
-      render();
-    });
-  }
-
-  async function placeBonusCard(cardId) {
-    const idx = state.humanHand.findIndex((c) => c.id === cardId);
+  function placeBonusCard(cardId, actingSide = getViewerSide()) {
+    if (state.turn !== actingSide || state.phase !== "placeBonus") return;
+    const hand = state.hands[actingSide];
+    const idx = hand.findIndex((c) => c.id === cardId);
     if (idx === -1) return;
-    const [card] = state.humanHand.splice(idx, 1);
-
-    if (card.kind === "wildNum") {
-      await promptWildNumberForCenter(card);
-    }
+    const [card] = hand.splice(idx, 1);
 
     state.dos.centerRow.push(card);
     state.dos.bonusesRemaining -= 1;
-    sfx.play();
+    playSfxAndSync("play");
 
-    if (state.humanHand.length === 0) {
-      setLastAction(`Placed ${cardShortName(card)} into Center Row and emptied your hand!`);
-      finishRound("human");
+    if (hand.length !== 2) {
+      state.saidShout[actingSide] = false;
+    }
+
+    if (card.kind === "wildNum") {
+      state.dos.bonusWildCardId = card.id;
+      state.phase = "awaitBonusWildNum";
+      setLastAction(`${state.names[actingSide]} placed Wild # — pick its value (1–10).`);
+      render();
+      syncStateToGuest();
       return;
     }
 
-    if (state.humanHand.length !== 2) {
-      state.humanSaidShout = false;
+    continueAfterBonusCardPlaced(card, actingSide);
+  }
+
+  function continueAfterBonusCardPlaced(card, actingSide) {
+    const hand = state.hands[actingSide];
+    if (hand.length === 0) {
+      setLastAction(`${state.names[actingSide]} placed ${cardShortName(card)} and emptied their hand!`);
+      finishRound(actingSide);
+      return;
     }
 
     if (state.dos.bonusesRemaining > 0) {
       state.phase = "placeBonus";
-      setLastAction(`Placed ${cardShortName(card)}. Choose 1 more card for the Center Row.`);
+      setLastAction(`${state.names[actingSide]} placed ${cardShortName(card)}. Choose 1 more card for Center Row.`);
       render();
+      syncStateToGuest();
     } else {
-      await finalizeHumanDosTurnAndStartBot();
+      finalizeTurnAfterBonuses(actingSide);
     }
   }
 
-  async function endDosHumanTurn() {
-    if (state.turn !== "human" || state.phase !== "play") return;
+  function handleWildNumberChoice(num, actingSide = getViewerSide()) {
+    if (isRemoteGuest()) {
+      sendGuestAction("chooseWildNum", { value: num });
+      return;
+    }
+    if (state.turn !== actingSide) return;
+
+    const val = Math.max(1, Math.min(10, Number(num) || 5));
+
+    if (state.phase === "awaitBonusWildNum") {
+      const card = state.dos.centerRow.find((c) => c.id === state.dos.bonusWildCardId);
+      state.dos.bonusWildCardId = null;
+      if (card) card.assignedValue = val;
+      playSfxAndSync("click");
+      continueAfterBonusCardPlaced(card || { kind: "wildNum", color: "wild", assignedValue: val }, actingSide);
+      return;
+    }
+
+    if (state.phase === "awaitWildNum") {
+      const cardId = state.dos.pendingCenterWildIds.shift();
+      const card = state.dos.centerRow.find((c) => c.id === cardId);
+      if (card) card.assignedValue = val;
+      playSfxAndSync("click");
+
+      if (state.dos.pendingCenterWildIds.length > 0) {
+        state.phase = "awaitWildNum";
+      } else {
+        state.phase = "play";
+      }
+      render();
+      syncStateToGuest();
+    }
+  }
+
+  async function endDosTurn(actingSide = getViewerSide()) {
+    if (isOnlineWaiting()) return;
+    if (isRemoteGuest()) {
+      sendGuestAction("endTurn");
+      return;
+    }
+    if (state.turn !== actingSide || state.phase !== "play") return;
     if (state.dos.stagedMatches.length === 0 && !state.hasDrawnThisTurn) return;
 
-    const token = state.gameToken;
+    const opp = otherSide(actingSide);
     const matches = state.dos.stagedMatches;
     let bonuses = 0;
     let doublePenalties = 0;
@@ -667,7 +1311,6 @@
         if (m.doubleColorBonus) doublePenalties += 1;
       }
 
-      // Move matched Center Row cards + played cards to discardPile
       const remainingCenter = [];
       for (const c of state.dos.centerRow) {
         if (matchedIds.has(c.id)) {
@@ -682,12 +1325,11 @@
       state.dos.centerRow = remainingCenter;
       state.dos.stagedMatches = [];
 
-      // Double Color Match penalty: Bot draws 1 per double color match
       if (doublePenalties > 0) {
-        drawCards(state.botHand, doublePenalties);
-        state.botSaidShout = false;
-        state.botVulnerableShout = false;
-        showToast(`Bot drew +${doublePenalties} from Double Color Match!`, "gold");
+        drawCards(state.hands[opp], doublePenalties);
+        state.saidShout[opp] = false;
+        state.vulnerableShout[opp] = false;
+        toastAndSync(`${state.names[opp]} drew +${doublePenalties} from Double Color Match!`, "gold");
       }
 
       // Refill Center Row to at least 2 cards
@@ -695,66 +1337,102 @@
         const refilled = drawOneCard();
         if (!refilled) break;
         if (refilled.kind === "wildNum") {
-          // Bot is about to play, so Bot assigns a value 1..10
-          refilled.assignedValue = chooseBotWildNumValue(state.botHand);
+          if (state.playMode === "bot") {
+            refilled.assignedValue = chooseBotWildNumValue(state.hands.p2);
+          } else {
+            state.dos.pendingCenterWildIds.push(refilled.id);
+          }
         }
         state.dos.centerRow.push(refilled);
       }
     }
 
-    if (state.humanHand.length === 0) {
-      finishRound("human");
+    if (state.hands[actingSide].length === 0) {
+      finishRound(actingSide);
       return;
     }
 
     if (bonuses > 0) {
       state.dos.bonusesRemaining = bonuses;
       state.phase = "placeBonus";
-      setLastAction(`Color Match Bonus! Click ${bonuses} card${bonuses > 1 ? "s" : ""} from your hand to add to the Center Row.`);
+      setLastAction(`Color Match Bonus! ${state.names[actingSide]} places ${bonuses} card${bonuses > 1 ? "s" : ""} into Center Row.`);
       render();
+      syncStateToGuest();
       return;
     }
 
-    await finalizeHumanDosTurnAndStartBot(token);
+    await finalizeTurnAfterBonuses(actingSide);
   }
 
-  async function finalizeHumanDosTurnAndStartBot(existingToken = state.gameToken) {
-    const token = existingToken;
+  async function finalizeTurnAfterBonuses(actingSide) {
+    const token = state.gameToken;
+    const hand = state.hands[actingSide];
+    const nextSide = otherSide(actingSide);
 
-    // Brief grace window if human is at 2 cards and hasn't called DOS yet
-    if (state.humanHand.length === 2 && !state.humanSaidShout) {
-      state.shoutGraceActive = true;
-      state.phase = "bot";
-      setLastAction("You have 2 cards left! Call DOS!...");
-      render();
-      await sleep(1100);
-      if (token !== state.gameToken) return;
-      state.shoutGraceActive = false;
+    if (state.playMode === "bot" && actingSide === "p1") {
+      // Brief grace window if human is at 2 cards and hasn't called DOS yet
+      if (hand.length === 2 && !state.saidShout.p1) {
+        state.shoutGraceActive = true;
+        state.phase = "bot";
+        setLastAction("You have 2 cards left! Call DOS!...");
+        render();
+        await sleep(1100);
+        if (token !== state.gameToken) return;
+        state.shoutGraceActive = false;
 
-      if (state.humanHand.length === 2 && !state.humanSaidShout) {
-        const catchChance = state.difficulty === "casual" ? 0.45 : state.difficulty === "smart" ? 0.8 : 0.96;
-        if (Math.random() < catchChance) {
-          drawCards(state.humanHand, 2);
-          sfx.penalty();
-          showToast("BOT caught you! You forgot to call DOS! (+2 cards)", "warn");
-          setLastAction("DOS-Bot caught you not calling DOS! (+2 penalty cards)");
+        if (hand.length === 2 && !state.saidShout.p1) {
+          const catchChance = state.difficulty === "casual" ? 0.45 : state.difficulty === "smart" ? 0.8 : 0.96;
+          if (Math.random() < catchChance) {
+            drawCards(hand, 2);
+            sfx.penalty();
+            showToast("BOT caught you! You forgot to call DOS! (+2 cards)", "warn");
+            setLastAction("DOS-Bot caught you not calling DOS! (+2 penalty cards)");
+          }
         }
       }
+
+      state.selectedIds = [];
+      state.hasDrawnThisTurn = false;
+      state.newlyDrawnCardId = null;
+      state.turn = "p2";
+      state.phase = "bot";
+      render();
+      await runDosBotTurn(token);
+      return;
+    }
+
+    // Human vs Human (Online 1v1 or Pass & Play)
+    if (hand.length === 2 && !state.saidShout[actingSide]) {
+      state.vulnerableShout[actingSide] = true;
+    } else {
+      state.vulnerableShout[actingSide] = false;
     }
 
     state.selectedIds = [];
     state.hasDrawnThisTurn = false;
     state.newlyDrawnCardId = null;
-    state.turn = "bot";
-    state.phase = "bot";
-    render();
+    state.turn = nextSide;
 
-    await runDosBotTurn(token);
+    if (state.playMode === "local") {
+      state.phase = "passDevice";
+      setLastAction(`Turn passed to ${state.names[nextSide]}.`);
+    } else {
+      state.phase = state.dos.pendingCenterWildIds.length > 0 ? "awaitWildNum" : "play";
+      setLastAction(`${state.names[nextSide]}'s turn!`);
+    }
+
+    render();
+    syncStateToGuest();
   }
 
-  // --- Draw Pile Click (Human) ---
-  function handleHumanDrawClick() {
-    if (state.turn !== "human" || state.phase !== "play") return;
+  // --- Draw Pile Click ---
+  function handleDrawClick(actingSide = getViewerSide()) {
+    if (isOnlineWaiting()) return;
+    if (isRemoteGuest()) {
+      sendGuestAction("draw");
+      return;
+    }
+    if (state.turn !== actingSide || state.phase !== "play") return;
     if (state.hasDrawnThisTurn) {
       showToast("You already drew a card this turn.", "warn");
       return;
@@ -764,56 +1442,76 @@
       return;
     }
 
-    // Clear bot vulnerability once human takes an action
-    state.botVulnerableShout = false;
+    // Clear opponent vulnerability once active player acts
+    state.vulnerableShout[otherSide(actingSide)] = false;
 
-    const drawn = drawCards(state.humanHand, 1);
+    const hand = state.hands[actingSide];
+    const drawn = drawCards(hand, 1);
     if (drawn.length === 0) {
       state.hasDrawnThisTurn = true;
-      showToast("No cards left in Draw or Discard piles — you may End Turn.", "warn");
+      toastAndSync("No cards left in Draw or Discard piles — you may End Turn.", "warn");
       setLastAction("Draw & Discard piles are empty. Click End Turn to pass.");
       render();
+      syncStateToGuest();
       return;
     }
 
     const card = drawn[0];
     state.hasDrawnThisTurn = true;
     state.newlyDrawnCardId = card.id;
-    state.humanSaidShout = false;
-    sfx.draw();
+    state.saidShout[actingSide] = false;
+    playSfxAndSync("draw");
 
-    if (hasAnyDosMatch(state.humanHand, state.dos.centerRow)) {
-      setLastAction(`Drew ${cardShortName(card)}. You can match a Center Row card or click End Turn.`);
+    if (state.playMode === "online" && actingSide === "p2") {
+      setLastAction(`${state.names.p2} drew 1 card.`);
+    } else if (hasAnyDosMatch(hand, state.dos.centerRow)) {
+      setLastAction(`${state.names[actingSide]} drew ${cardShortName(card)}. Match a Center Row card or click End Turn.`);
     } else {
-      setLastAction(`Drew ${cardShortName(card)}. No matches available — click End Turn.`);
+      setLastAction(`${state.names[actingSide]} drew ${cardShortName(card)}. No matches — click End Turn.`);
     }
 
     render();
+    syncStateToGuest();
   }
 
   // --- Shout & Catch Mechanics ---
-  function handleHumanShout() {
-    const targetCount = 2;
-    const preCount = 3;
+  function handleShout(actingSide = getViewerSide()) {
+    if (isOnlineWaiting()) return;
+    if (isRemoteGuest()) {
+      sendGuestAction("shout");
+      return;
+    }
+    const hand = state.hands[actingSide];
     const validNow =
-      state.humanHand.length === targetCount ||
-      (state.turn === "human" && state.humanHand.length === preCount);
+      hand.length === 2 ||
+      (state.turn === actingSide && hand.length === 3) ||
+      state.vulnerableShout[actingSide];
 
-    if (!validNow || state.humanSaidShout) return;
-    state.humanSaidShout = true;
-    sfx.shout();
-    showToast("DOS! Called", "gold");
+    if (!validNow || state.saidShout[actingSide]) return;
+    state.saidShout[actingSide] = true;
+    state.vulnerableShout[actingSide] = false;
+    playSfxAndSync("shout");
+    toastAndSync(`${state.names[actingSide]} called DOS!`, "gold");
     render();
+    syncStateToGuest();
   }
 
-  function handleCatchBot() {
-    if (!state.botVulnerableShout) return;
-    state.botVulnerableShout = false;
-    drawCards(state.botHand, 2);
-    sfx.bonus();
-    showToast("Caught Bot! Bot draws +2 penalty cards!", "gold");
-    setLastAction("You caught Bot forgetting to call DOS! (+2 cards)");
+  function handleCatch(catcherSide = getViewerSide()) {
+    if (isOnlineWaiting()) return;
+    if (isRemoteGuest()) {
+      sendGuestAction("catch");
+      return;
+    }
+    const target = otherSide(catcherSide);
+    if (!state.vulnerableShout[target]) return;
+
+    state.vulnerableShout[target] = false;
+    drawCards(state.hands[target], 2);
+    playSfxAndSync("bonus");
+    toastAndSync(`${state.names[catcherSide]} caught ${state.names[target]}! (+2 penalty cards)`, "gold");
+    setLastAction(`${state.names[catcherSide]} caught ${state.names[target]} forgetting to call DOS! (+2 cards)`);
     render();
+    syncStateToGuest();
   }
 
   // --- Bot AI: DOS ---
@@ -949,7 +1647,7 @@
       if (difficulty !== "casual") {
         score -= wildsUsed * 24;
       }
-      if (difficulty === "ruthless" && state.humanHand.length <= 3) {
+      if (difficulty === "ruthless" && state.hands.p1.length <= 3) {
         score += doubleBonuses * 120; // Aggressively punish human near win
       }
       return score;
@@ -977,27 +1675,28 @@
 
   async function runDosBotTurn(token) {
     await sleep(650);
-    if (token !== state.gameToken) return;
+    if (token !== state.gameToken || state.playMode !== "bot") return;
 
-    let plan = findBestDosTurn(state.botHand, state.dos.centerRow, state.difficulty);
+    const botHand = state.hands.p2;
+    let plan = findBestDosTurn(botHand, state.dos.centerRow, state.difficulty);
 
     if (!plan) {
-      const drawn = drawCards(state.botHand, 1);
+      const drawn = drawCards(botHand, 1);
       if (drawn.length > 0) {
-        state.botSaidShout = false;
-        state.botVulnerableShout = false;
+        state.saidShout.p2 = false;
+        state.vulnerableShout.p2 = false;
         sfx.draw();
         setLastAction("DOS-Bot couldn't match and drew 1 card.");
         render();
         await sleep(700);
-        if (token !== state.gameToken) return;
-        plan = findBestDosTurn(state.botHand, state.dos.centerRow, state.difficulty);
+        if (token !== state.gameToken || state.playMode !== "bot") return;
+        plan = findBestDosTurn(botHand, state.dos.centerRow, state.difficulty);
       }
     }
 
     if (!plan) {
       setLastAction("DOS-Bot had no match after drawing and ended its turn.");
-      state.turn = "human";
+      state.turn = "p1";
       state.phase = "play";
       render();
       return;
@@ -1006,7 +1705,7 @@
     // Collect actual card objects before mutating botHand
     const resolvedMatches = plan.map((m) => ({
       centerCard: m.center,
-      playedCards: m.indices.map((i) => state.botHand[i]),
+      playedCards: m.indices.map((i) => botHand[i]),
       colorBonus: m.colorBonus,
       doubleColorBonus: m.doubleColorBonus,
     }));
@@ -1016,10 +1715,10 @@
     let doublePenalties = 0;
 
     for (const m of resolvedMatches) {
-      if (token !== state.gameToken) return;
+      if (token !== state.gameToken || state.playMode !== "bot") return;
       for (const pc of m.playedCards) {
-        const idx = state.botHand.findIndex((c) => c.id === pc.id);
-        if (idx !== -1) state.botHand.splice(idx, 1);
+        const idx = botHand.findIndex((c) => c.id === pc.id);
+        if (idx !== -1) botHand.splice(idx, 1);
       }
       matchedCenterIds.add(m.centerCard.id);
       if (m.colorBonus) bonuses += 1;
@@ -1032,7 +1731,7 @@
       setLastAction(`DOS-Bot matched ${names} onto ${cardShortName(m.centerCard)}!`);
       render();
       await sleep(620);
-      if (token !== state.gameToken) return;
+      if (token !== state.gameToken || state.playMode !== "bot") return;
     }
 
     // Clear matched Center Row piles + played cards
@@ -1049,78 +1748,69 @@
 
     // Apply Double Color Match penalty to human
     if (doublePenalties > 0) {
-      drawCards(state.humanHand, doublePenalties);
-      state.humanSaidShout = false;
+      drawCards(state.hands.p1, doublePenalties);
+      state.saidShout.p1 = false;
       sfx.penalty();
       showToast(`Bot triggered Double Color Match! You draw +${doublePenalties}!`, "warn");
     }
 
     // Check immediate bot win before placing bonuses
-    if (state.botHand.length === 0) {
-      finishRound("bot");
+    if (botHand.length === 0) {
+      finishRound("p2");
       return;
     }
 
     // Refill Center Row to at least 2 cards
-    const wildPromptsForHuman = [];
     while (state.dos.centerRow.length < 2) {
       const refilled = drawOneCard();
       if (!refilled) break;
       if (refilled.kind === "wildNum") {
-        wildPromptsForHuman.push(refilled);
+        state.dos.pendingCenterWildIds.push(refilled.id);
       }
       state.dos.centerRow.push(refilled);
     }
 
     // Place Bot's Color Match Bonus cards
     for (let b = 0; b < bonuses; b++) {
-      if (state.botHand.length === 0) break;
-      const bonusCard = pickBotBonusCard(state.botHand);
-      const bIdx = state.botHand.findIndex((c) => c.id === bonusCard.id);
-      state.botHand.splice(bIdx, 1);
+      if (botHand.length === 0) break;
+      const bonusCard = pickBotBonusCard(botHand);
+      const bIdx = botHand.findIndex((c) => c.id === bonusCard.id);
+      botHand.splice(bIdx, 1);
       if (bonusCard.kind === "wildNum") {
-        bonusCard.assignedValue = chooseBotWildNumValue(state.botHand);
+        bonusCard.assignedValue = chooseBotWildNumValue(botHand);
       }
       state.dos.centerRow.push(bonusCard);
       sfx.play();
       setLastAction(`DOS-Bot placed Color Bonus card ${cardShortName(bonusCard)} into Center Row.`);
       render();
       await sleep(550);
-      if (token !== state.gameToken) return;
+      if (token !== state.gameToken || state.playMode !== "bot") return;
 
-      if (state.botHand.length === 0) {
-        finishRound("bot");
+      if (botHand.length === 0) {
+        finishRound("p2");
         return;
       }
     }
 
     // Check Bot DOS call at 2 cards
-    if (state.botHand.length === 2) {
+    if (botHand.length === 2) {
       const shoutProb = state.difficulty === "casual" ? 0.55 : state.difficulty === "smart" ? 0.82 : 0.94;
       if (Math.random() < shoutProb) {
-        state.botSaidShout = true;
-        state.botVulnerableShout = false;
+        state.saidShout.p2 = true;
+        state.vulnerableShout.p2 = false;
         sfx.shout();
         showToast("DOS-Bot shouted DOS!", "warn");
       } else {
-        state.botSaidShout = false;
-        state.botVulnerableShout = true;
+        state.saidShout.p2 = false;
+        state.vulnerableShout.p2 = true;
       }
     } else {
-      state.botSaidShout = false;
-      state.botVulnerableShout = false;
+      state.saidShout.p2 = false;
+      state.vulnerableShout.p2 = false;
     }
 
-    // If a Wild # was flipped during refill for Human's turn, let Human choose its number
-    for (const wc of wildPromptsForHuman) {
-      if (token !== state.gameToken) return;
-      state.turn = "human";
-      await promptWildNumberForCenter(wc);
-      if (token !== state.gameToken) return;
-    }
-
-    state.turn = "human";
-    state.phase = "play";
+    state.turn = "p1";
+    state.phase = state.dos.pendingCenterWildIds.length > 0 ? "awaitWildNum" : "play";
     state.hasDrawnThisTurn = false;
     state.newlyDrawnCardId = null;
     render();
@@ -1131,89 +1821,264 @@
     return hand.reduce((sum, c) => sum + cardPoints(c), 0);
   }
 
-  function finishRound(winner) {
-    state.phase = "roundOver";
-    const loserHand = winner === "human" ? state.botHand : state.humanHand;
-    const roundPoints = sumHandPoints(loserHand);
+  function showRoundOverModal(result) {
+    const mySide = getViewerSide();
+    const iWon = result.winner === mySide;
+    const winnerName = state.names[result.winner];
 
-    if (winner === "human") {
-      state.humanScore += roundPoints;
-      sfx.win();
+    if (iWon) {
+      dom.resultEmoji.innerHTML = ICONS.trophy;
+    } else if (state.playMode === "bot") {
+      dom.resultEmoji.innerHTML = ICONS.robotLoss;
     } else {
-      state.botScore += roundPoints;
-      sfx.penalty();
+      dom.resultEmoji.innerHTML = ICONS.humanLoss;
     }
 
-    const isMatchOver =
-      state.matchGoal === "single" ||
-      state.humanScore >= 200 ||
-      state.botScore >= 200;
-
-    dom.resultEmoji.innerHTML = winner === "human" ? ICONS.trophy : ICONS.robotLoss;
-    if (isMatchOver) {
-      dom.roundOverTitle.textContent = winner === "human" ? "You Won the Match!" : "Bot Won the Match!";
+    if (result.isMatchOver) {
+      dom.roundOverTitle.textContent =
+        state.playMode === "local"
+          ? `${winnerName} Won the Match!`
+          : iWon
+          ? "You Won the Match!"
+          : `${winnerName} Won the Match!`;
       dom.roundOverSubtitle.textContent =
         state.matchGoal === "single"
-          ? `${winner === "human" ? "You" : "The Bot"} emptied ${winner === "human" ? "your" : "its"} hand first.`
-          : `${winner === "human" ? "You" : "The Bot"} reached ${winner === "human" ? state.humanScore : state.botScore} points!`;
+          ? `${winnerName} emptied their hand first.`
+          : `${winnerName} reached ${state.scores[result.winner]} points!`;
       dom.nextRoundBtn.textContent = "Play New Match";
     } else {
-      dom.roundOverTitle.textContent = winner === "human" ? `You Won Round ${state.roundNumber}!` : `Bot Won Round ${state.roundNumber}!`;
-      dom.roundOverSubtitle.textContent = `${winner === "human" ? "You" : "Bot"} scored +${roundPoints} points from opponent's remaining ${loserHand.length} card${loserHand.length === 1 ? "" : "s"}.`;
+      dom.roundOverTitle.textContent =
+        state.playMode === "local"
+          ? `${winnerName} Won Round ${state.roundNumber}!`
+          : iWon
+          ? `You Won Round ${state.roundNumber}!`
+          : `${winnerName} Won Round ${state.roundNumber}!`;
+      dom.roundOverSubtitle.textContent = `${winnerName} scored +${result.roundPoints} points from opponent's remaining ${result.loserCardCount} card${result.loserCardCount === 1 ? "" : "s"}.`;
       dom.nextRoundBtn.textContent = `Start Round ${state.roundNumber + 1}`;
     }
 
+    const oppSide = otherSide(mySide);
     dom.scoreBreakdown.innerHTML = `
       <div class="score-row highlight">
-        <span>Round Points Earned (${winner === "human" ? "You" : "Bot"})</span>
-        <span>+${roundPoints} pts</span>
+        <span>Round Points Earned (${winnerName})</span>
+        <span>+${result.roundPoints} pts</span>
       </div>
       <div class="score-row">
-        <span>Your Total Score</span>
-        <span>${state.humanScore}${state.matchGoal === 200 ? " / 200" : ""}</span>
+        <span>${state.playMode === "local" ? state.names[mySide] : "Your"} Total Score</span>
+        <span>${state.scores[mySide]}${state.matchGoal === 200 ? " / 200" : ""}</span>
       </div>
       <div class="score-row">
-        <span>Bot Total Score</span>
-        <span>${state.botScore}${state.matchGoal === 200 ? " / 200" : ""}</span>
+        <span>${state.names[oppSide]} Total Score</span>
+        <span>${state.scores[oppSide]}${state.matchGoal === 200 ? " / 200" : ""}</span>
       </div>
     `;
 
     dom.roundOverModal.classList.remove("hidden");
+  }
+
+  function finishRound(winnerSide) {
+    state.phase = "roundOver";
+    const loserSide = otherSide(winnerSide);
+    const loserHand = state.hands[loserSide];
+    const roundPoints = sumHandPoints(loserHand);
+
+    state.scores[winnerSide] += roundPoints;
+
+    const isMatchOver =
+      state.matchGoal === "single" ||
+      state.scores.p1 >= 200 ||
+      state.scores.p2 >= 200;
+
+    state.roundResult = {
+      winner: winnerSide,
+      roundPoints,
+      loserCardCount: loserHand.length,
+      isMatchOver,
+    };
+
+    if (winnerSide === getViewerSide()) {
+      sfx.win();
+    } else {
+      sfx.penalty();
+    }
+
+    showRoundOverModal(state.roundResult);
     render();
+    syncStateToGuest();
+  }
+
+  function advanceAfterRoundOver() {
+    if (isRemoteGuest()) {
+      sendGuestAction("nextRound");
+      return;
+    }
+    dom.roundOverModal.classList.add("hidden");
+    const isMatchOver =
+      state.matchGoal === "single" ||
+      state.scores.p1 >= 200 ||
+      state.scores.p2 >= 200;
+    if (isMatchOver) {
+      startNewMatch();
+    } else {
+      state.roundNumber += 1;
+      startRound();
+    }
   }
 
   // --- Rendering ---
   function render() {
-    dom.botCardCount.textContent = String(state.botHand.length);
-    dom.humanCardCount.textContent = String(state.humanHand.length);
-    dom.botTotalScore.textContent = String(state.botScore);
-    dom.humanTotalScore.textContent = String(state.humanScore);
+    const mySide = getViewerSide();
+    const oppSide = otherSide(mySide);
+    const myHand = state.hands[mySide] || [];
+    const oppCount = isRemoteGuest() ? state.remoteOppCount : (state.hands[oppSide]?.length || 0);
+
+    // Topbar Mode & Multiplayer Header Pill
+    if (dom.botDifficultyWrap) {
+      dom.botDifficultyWrap.classList.toggle("hidden", state.playMode !== "bot");
+    }
+    if (dom.mpHeaderPill) {
+      dom.mpHeaderPill.classList.toggle("hidden", state.playMode !== "online");
+      if (state.playMode === "online") {
+        dom.mpStatusDot.className = "mp-status-dot";
+        if (state.mp.status === "connected") dom.mpStatusDot.classList.add("connected");
+        else if (state.mp.status === "disconnected") dom.mpStatusDot.classList.add("disconnected");
+
+        if (state.mp.status === "connected") {
+          dom.mpRoomBadge.textContent = `Room ${state.mp.roomCode}`;
+          dom.mpCopyLinkQuickBtn.classList.remove("hidden");
+          if (dom.mpCancelQuickBtn) {
+            dom.mpCancelQuickBtn.textContent = "Leave";
+            dom.mpCancelQuickBtn.classList.remove("hidden");
+          }
+          if (dom.mpCancelRoomBtn) dom.mpCancelRoomBtn.textContent = "Leave Room";
+        } else if (state.mp.status === "waiting") {
+          dom.mpRoomBadge.textContent = `Room ${state.mp.roomCode} (Waiting...)`;
+          dom.mpCopyLinkQuickBtn.classList.remove("hidden");
+          if (dom.mpCancelQuickBtn) {
+            dom.mpCancelQuickBtn.textContent = "Cancel";
+            dom.mpCancelQuickBtn.classList.remove("hidden");
+          }
+          if (dom.mpCancelRoomBtn) dom.mpCancelRoomBtn.textContent = "Cancel Lobby";
+        } else if (state.mp.status === "connecting") {
+          dom.mpRoomBadge.textContent = "Connecting...";
+          dom.mpCopyLinkQuickBtn.classList.add("hidden");
+          if (dom.mpCancelQuickBtn) {
+            dom.mpCancelQuickBtn.textContent = "Cancel";
+            dom.mpCancelQuickBtn.classList.remove("hidden");
+          }
+          if (dom.mpCancelRoomBtn) dom.mpCancelRoomBtn.textContent = "Cancel Lobby";
+        } else {
+          dom.mpRoomBadge.textContent = "Not Connected";
+          dom.mpCopyLinkQuickBtn.classList.add("hidden");
+          if (dom.mpCancelQuickBtn) dom.mpCancelQuickBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    // Player Pills & Avatars
+    if (dom.botAvatar) {
+      dom.botAvatar.innerHTML = state.playMode === "bot" ? ICONS.botAvatar : ICONS.humanAvatar;
+    }
+    if (dom.humanAvatar) {
+      dom.humanAvatar.innerHTML = ICONS.humanAvatar;
+    }
+
+    dom.botName.textContent = state.names[oppSide];
+    dom.humanName.textContent =
+      state.playMode === "local"
+        ? state.names[mySide]
+        : state.playMode === "online"
+        ? `${state.names[mySide]} (You)`
+        : "You";
+
+    if (dom.opponentZoneLabel) {
+      dom.opponentZoneLabel.textContent = `${state.names[oppSide]}'s Hand`;
+    }
+    if (dom.playerZoneLabel) {
+      dom.playerZoneLabel.textContent =
+        state.playMode === "local" ? `${state.names[mySide]}'s Hand` : "Your Hand";
+    }
+    if (dom.catchBotLabel) {
+      dom.catchBotLabel.textContent = `Catch ${state.names[oppSide]}! (+2)`;
+    }
+
+    dom.botCardCount.textContent = String(oppCount);
+    dom.humanCardCount.textContent = String(myHand.length);
+    dom.botTotalScore.textContent = String(state.scores[oppSide]);
+    dom.humanTotalScore.textContent = String(state.scores[mySide]);
 
     const goalText = state.matchGoal === 200 ? "/200" : "";
     dom.goalSuffixBot.textContent = goalText;
     dom.goalSuffixHuman.textContent = goalText;
 
-    const isHumanTurn = state.turn === "human" && state.phase !== "roundOver" && state.phase !== "bot";
-    dom.humanScorePill.classList.toggle("active-turn", isHumanTurn);
-    dom.botScorePill.classList.toggle("active-turn", state.turn === "bot" || state.phase === "bot");
-    dom.humanTurnChip.classList.toggle("hidden", !isHumanTurn);
-    dom.botTurnChip.classList.toggle("hidden", !(state.turn === "bot" || state.phase === "bot"));
+    const waitingOnline = isOnlineWaiting();
+    const isMyTurn =
+      !waitingOnline &&
+      state.turn === mySide &&
+      state.phase !== "roundOver" &&
+      state.phase !== "bot" &&
+      state.phase !== "passDevice";
+    const isOppTurn = !waitingOnline && state.turn === oppSide && state.phase !== "roundOver";
 
-    if (state.phase === "roundOver") {
+    dom.humanScorePill.classList.toggle("active-turn", isMyTurn);
+    dom.botScorePill.classList.toggle("active-turn", isOppTurn);
+    dom.humanTurnChip.textContent = state.playMode === "local" ? "Active" : "Your Turn";
+    dom.humanTurnChip.classList.toggle("hidden", !isMyTurn);
+    dom.botTurnChip.textContent = state.playMode === "bot" ? "Thinking..." : "Their Turn";
+    dom.botTurnChip.classList.toggle("hidden", !isOppTurn);
+
+    if (waitingOnline) {
+      dom.turnBanner.textContent =
+        state.mp.status === "waiting" ? "Waiting for Friend..." : "Multiplayer Lobby";
+    } else if (state.phase === "roundOver") {
       dom.turnBanner.textContent = "Round Complete";
+    } else if (state.phase === "passDevice") {
+      dom.turnBanner.textContent = `Pass to ${state.names[state.turn]}`;
     } else if (state.shoutGraceActive) {
       dom.turnBanner.textContent = "Call DOS! Now!";
     } else if (state.phase === "placeBonus") {
-      dom.turnBanner.textContent = `Color Bonus (${state.dos.bonusesRemaining} left)`;
-    } else if (state.turn === "human") {
-      dom.turnBanner.textContent = "Your Turn";
+      dom.turnBanner.textContent =
+        state.turn === mySide
+          ? `Color Bonus (${state.dos.bonusesRemaining} left)`
+          : `${state.names[oppSide]} Placing Bonus...`;
+    } else if (state.turn === mySide) {
+      dom.turnBanner.textContent = state.playMode === "local" ? `${state.names[mySide]}'s Turn` : "Your Turn";
     } else {
-      dom.turnBanner.textContent = "Bot's Turn...";
+      dom.turnBanner.textContent = `${state.names[oppSide]}'s Turn...`;
     }
 
-    // Bot Hand & Alerts
+    // Pass & Play Privacy Curtain
+    if (dom.passDeviceModal) {
+      const showPass = state.playMode === "local" && state.phase === "passDevice";
+      dom.passDeviceModal.classList.toggle("hidden", !showPass);
+      if (showPass) {
+        dom.passDeviceTitle.textContent = `Pass Device to ${state.names[state.turn]}`;
+        dom.passDeviceSubtitle.textContent = `Make sure ${state.names[otherSide(state.turn)]} isn't peeking before revealing cards.`;
+      }
+    }
+
+    // Wild # Modal (State-driven across Bot, Local, and Online)
+    const showWildModal =
+      !waitingOnline &&
+      state.turn === mySide &&
+      (state.phase === "awaitWildNum" || state.phase === "awaitBonusWildNum");
+    if (showWildModal) {
+      dom.wildNumGrid.innerHTML = "";
+      for (let n = 1; n <= 10; n++) {
+        const btn = document.createElement("button");
+        btn.className = "num-choice-btn";
+        btn.textContent = String(n);
+        btn.addEventListener("click", () => handleWildNumberChoice(n));
+        dom.wildNumGrid.appendChild(btn);
+      }
+      dom.wildNumModal.classList.remove("hidden");
+    } else {
+      dom.wildNumModal.classList.add("hidden");
+    }
+
+    // Opponent Hand & Alerts
     dom.botHand.innerHTML = "";
-    state.botHand.forEach(() => {
+    for (let i = 0; i < oppCount; i++) {
       const back = document.createElement("div");
       back.className = "card card-back";
       const inner = document.createElement("div");
@@ -1224,26 +2089,26 @@
       inner.appendChild(logo);
       back.appendChild(inner);
       dom.botHand.appendChild(back);
-    });
+    }
 
-    dom.botShoutBadge.classList.toggle("hidden", !state.botSaidShout);
-    dom.catchBotBtn.classList.toggle("hidden", !state.botVulnerableShout);
+    dom.botShoutBadge.classList.toggle("hidden", !state.saidShout[oppSide]);
+    dom.catchBotBtn.classList.toggle("hidden", waitingOnline || !state.vulnerableShout[oppSide] || state.phase === "passDevice");
 
     // Draw Pile
     dom.drawCountBadge.textContent = String(state.drawPile.length);
     const shouldPulseDraw =
-      isHumanTurn &&
+      isMyTurn &&
       state.phase === "play" &&
       !state.hasDrawnThisTurn &&
       state.dos.stagedMatches.length === 0 &&
-      !hasAnyDosMatch(state.humanHand, state.dos.centerRow);
+      !hasAnyDosMatch(myHand, state.dos.centerRow);
     dom.drawPileBtn.classList.toggle("pulse-hint", shouldPulseDraw);
     dom.drawPileHint.textContent = state.hasDrawnThisTurn ? "Already drew" : "Click to draw";
 
     // Center Row
     dom.centerRow.innerHTML = "";
     const selectedCards = state.selectedIds
-      .map((id) => state.humanHand.find((c) => c.id === id))
+      .map((id) => myHand.find((c) => c.id === id))
       .filter(Boolean);
 
     state.dos.centerRow.forEach((centerCard) => {
@@ -1251,7 +2116,7 @@
       slot.className = "center-slot";
 
       const staged = state.dos.stagedMatches.find((m) => m.centerId === centerCard.id);
-      const evalResult = !staged && isHumanTurn && state.phase === "play"
+      const evalResult = !staged && isMyTurn && state.phase === "play"
         ? evaluateDosMatch(selectedCards, centerCard)
         : null;
 
@@ -1290,7 +2155,7 @@
       } else if (evalResult) {
         if (evalResult.doubleColorBonus) {
           tag.classList.add("color-bonus");
-          tag.textContent = "Double Color! (+1 Center, Bot +1)";
+          tag.textContent = `Double Color! (+1 Center, ${state.names[oppSide]} +1)`;
         } else if (evalResult.colorBonus) {
           tag.classList.add("color-bonus");
           tag.textContent = "Color Bonus! (+1 Center)";
@@ -1308,19 +2173,27 @@
     });
 
     // Action Bar
-    dom.bonusBanner.classList.toggle("hidden", state.phase !== "placeBonus");
-    if (state.phase === "placeBonus") {
+    const showBonusBanner = state.turn === mySide && state.phase === "placeBonus";
+    dom.bonusBanner.classList.toggle("hidden", !showBonusBanner);
+    if (showBonusBanner) {
       dom.bonusBanner.innerHTML = `${ICONS.sparkle} Color Match Bonus! Click ${state.dos.bonusesRemaining} card${state.dos.bonusesRemaining > 1 ? "s" : ""} in your hand to add to the Center Row.`;
     }
 
     dom.clearSelectionBtn.classList.toggle("hidden", state.selectedIds.length === 0);
-    dom.undoStageBtn.classList.toggle("hidden", !(isHumanTurn && state.phase === "play" && state.dos.stagedMatches.length > 0));
+    dom.undoStageBtn.classList.toggle("hidden", !(isMyTurn && state.phase === "play" && state.dos.stagedMatches.length > 0));
 
-    if (state.phase === "placeBonus") {
+    if (waitingOnline) {
+      dom.selectionSummary.textContent =
+        state.mp.status === "waiting"
+          ? `Share Room Code ${state.mp.roomCode} or Invite Link with your friend to start!`
+          : "Open the Multiplayer Lobby to host or join a match.";
+    } else if (!isMyTurn && state.phase !== "roundOver") {
+      dom.selectionSummary.textContent = `Waiting for ${state.names[oppSide]} to play...`;
+    } else if (state.phase === "placeBonus") {
       dom.selectionSummary.textContent = `Bonus: Pick ${state.dos.bonusesRemaining} card${state.dos.bonusesRemaining > 1 ? "s" : ""} from your hand to place in the Center Row.`;
     } else if (state.selectedIds.length > 0) {
       const picked = state.selectedIds
-        .map((id) => state.humanHand.find((c) => c.id === id))
+        .map((id) => myHand.find((c) => c.id === id))
         .filter(Boolean);
       const sumHint =
         picked.length === 2 && picked.every((c) => c.value !== null)
@@ -1336,50 +2209,118 @@
     }
 
     const canEndDosTurn =
-      isHumanTurn &&
+      isMyTurn &&
       state.phase === "play" &&
       (state.dos.stagedMatches.length > 0 || state.hasDrawnThisTurn);
     dom.endTurnBtn.disabled = !canEndDosTurn;
 
     // Shout Button (DOS!)
     const canShout =
-      !state.humanSaidShout &&
-      (state.humanHand.length === 2 ||
-        (isHumanTurn && state.humanHand.length === 3));
+      !waitingOnline &&
+      !state.saidShout[mySide] &&
+      state.phase !== "passDevice" &&
+      (myHand.length === 2 ||
+        (isMyTurn && myHand.length === 3) ||
+        state.vulnerableShout[mySide]);
 
-    dom.shoutDosBtn.innerHTML = state.humanSaidShout ? `${ICONS.check} DOS!` : "DOS!";
+    dom.shoutDosBtn.innerHTML = state.saidShout[mySide] ? `${ICONS.check} DOS!` : "DOS!";
     dom.shoutDosBtn.disabled = !canShout;
     dom.shoutDosBtn.classList.toggle("ready", canShout);
-    dom.shoutDosBtn.classList.toggle("called", state.humanSaidShout);
+    dom.shoutDosBtn.classList.toggle("called", state.saidShout[mySide]);
 
-    // Player Hand
+    // Player Hand (hide faces during Pass & Play privacy curtain!)
     dom.playerHand.innerHTML = "";
-    state.humanHand.forEach((card) => {
-      const isSelected = state.selectedIds.includes(card.id);
-      const isDimmed = state.phase === "bot" || state.phase === "roundOver";
-
-      const el = createCardElement(card, {
-        selected: isSelected,
-        dimmed: isDimmed,
-        isNew: card.id === state.newlyDrawnCardId,
+    if (state.playMode === "local" && state.phase === "passDevice") {
+      myHand.forEach(() => {
+        const back = document.createElement("div");
+        back.className = "card card-back";
+        const inner = document.createElement("div");
+        inner.className = "card-back-inner";
+        const logo = document.createElement("span");
+        logo.className = "back-logo";
+        logo.textContent = "DOS";
+        inner.appendChild(logo);
+        back.appendChild(inner);
+        dom.playerHand.appendChild(back);
       });
+    } else {
+      myHand.forEach((card) => {
+        const isSelected = state.selectedIds.includes(card.id);
+        const isDimmed = waitingOnline || !isMyTurn || state.phase === "roundOver";
 
-      el.addEventListener("click", () => {
-        toggleHumanCardSelection(card.id);
+        const el = createCardElement(card, {
+          selected: isSelected,
+          dimmed: isDimmed,
+          isNew: isMyTurn && card.id === state.newlyDrawnCardId,
+        });
+
+        el.addEventListener("click", () => {
+          toggleHumanCardSelection(card.id);
+        });
+
+        dom.playerHand.appendChild(el);
       });
-
-      dom.playerHand.appendChild(el);
-    });
+    }
   }
 
   // --- Event Wiring ---
+  function switchPlayMode(newMode, openLobbyIfOnline = true) {
+    if (state.playMode === newMode && newMode !== "online") return;
+    if (newMode !== "online") {
+      cleanupOnlineConnection();
+      dom.multiplayerModal.classList.add("hidden");
+    }
+    dom.passDeviceModal.classList.add("hidden");
+    dom.roundOverModal.classList.add("hidden");
+    dom.wildNumModal.classList.add("hidden");
+    state.playMode = newMode;
+
+    if (dom.gameModeSelect) {
+      dom.gameModeSelect.value = newMode;
+      dom.gameModeSelect.dispatchEvent(new Event("sync-ui"));
+    }
+
+    if (newMode === "online") {
+      state.names = { p1: state.mp.localName || "Player 1", p2: "Opponent" };
+      state.scores = { p1: 0, p2: 0 };
+      state.hands = { p1: [], p2: [] };
+      state.dos.centerRow = [];
+      state.dos.stagedMatches = [];
+      state.remoteOppCount = 0;
+      setLastAction("Create or join an Online 1v1 room to play with a friend.");
+      render();
+      if (openLobbyIfOnline) {
+        dom.multiplayerModal.classList.remove("hidden");
+      }
+    } else if (newMode === "local") {
+      showToast("Switched to Pass & Play (2P)");
+      startNewMatch();
+    } else {
+      showToast("Switched to vs Bot (AI)");
+      startNewMatch();
+    }
+  }
+
+  if (dom.gameModeSelect) {
+    dom.gameModeSelect.addEventListener("change", (e) => {
+      switchPlayMode(e.target.value, true);
+    });
+  }
+
   dom.difficultySelect.addEventListener("change", (e) => {
     state.difficulty = e.target.value;
     showToast(`Bot difficulty set to ${e.target.options[e.target.selectedIndex].text}`);
   });
 
   dom.matchGoalSelect.addEventListener("change", (e) => {
-    state.matchGoal = e.target.value === "200" ? 200 : "single";
+    const newGoal = e.target.value === "200" ? 200 : "single";
+    if (isRemoteGuest()) {
+      showToast("Only the Room Host can change match goal.", "warn");
+      dom.matchGoalSelect.value = state.matchGoal === 200 ? "200" : "single";
+      dom.matchGoalSelect.dispatchEvent(new Event("sync-ui"));
+      return;
+    }
+    state.matchGoal = newGoal;
     startNewMatch();
   });
 
@@ -1623,17 +2564,21 @@
 
   dom.newGameBtn.addEventListener("click", () => {
     sfx.click();
+    if (state.playMode === "online" && state.mp.status !== "connected") {
+      dom.multiplayerModal.classList.remove("hidden");
+      return;
+    }
     dom.roundOverModal.classList.add("hidden");
     dom.wildNumModal.classList.add("hidden");
     startNewMatch();
   });
 
-  dom.drawPileBtn.addEventListener("click", handleHumanDrawClick);
-  dom.endTurnBtn.addEventListener("click", endDosHumanTurn);
+  dom.drawPileBtn.addEventListener("click", () => handleDrawClick());
+  dom.endTurnBtn.addEventListener("click", () => endDosTurn());
 
-  dom.undoStageBtn.addEventListener("click", undoLastStagedMatch);
-  dom.shoutDosBtn.addEventListener("click", handleHumanShout);
-  dom.catchBotBtn.addEventListener("click", handleCatchBot);
+  dom.undoStageBtn.addEventListener("click", () => undoLastStagedMatch());
+  dom.shoutDosBtn.addEventListener("click", () => handleShout());
+  dom.catchBotBtn.addEventListener("click", () => handleCatch());
 
   dom.clearSelectionBtn.addEventListener("click", () => {
     state.selectedIds = [];
@@ -1642,26 +2587,137 @@
   });
 
   dom.sortHandBtn.addEventListener("click", () => {
-    sortHand(state.humanHand);
+    const mySide = getViewerSide();
+    sortHand(state.hands[mySide]);
     sfx.click();
     render();
   });
 
   // Next Round / New Match Modal
   dom.nextRoundBtn.addEventListener("click", () => {
-    dom.roundOverModal.classList.add("hidden");
     sfx.click();
-    const isMatchOver =
-      state.matchGoal === "single" ||
-      state.humanScore >= 200 ||
-      state.botScore >= 200;
-    if (isMatchOver) {
-      startNewMatch();
-    } else {
-      state.roundNumber += 1;
-      startRound();
-    }
+    advanceAfterRoundOver();
   });
+
+  // Pass & Play Privacy Curtain
+  if (dom.revealHandBtn) {
+    dom.revealHandBtn.addEventListener("click", () => {
+      if (state.playMode !== "local" || state.phase !== "passDevice") return;
+      sfx.click();
+      state.phase = state.dos.pendingCenterWildIds.length > 0 ? "awaitWildNum" : "play";
+      render();
+    });
+  }
+
+  // Multiplayer Lobby Events
+  function copyTextToClipboard(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(successMsg, "gold"),
+        () => showToast("Copy failed — please copy manually.", "warn")
+      );
+    } else {
+      showToast("Copy unavailable — please copy manually.", "warn");
+    }
+  }
+
+  if (dom.mpOpenLobbyBtn) {
+    dom.mpOpenLobbyBtn.addEventListener("click", () => {
+      sfx.click();
+      dom.multiplayerModal.classList.remove("hidden");
+    });
+  }
+
+  if (dom.mpCopyLinkQuickBtn) {
+    dom.mpCopyLinkQuickBtn.addEventListener("click", () => {
+      if (!state.mp.roomCode) return;
+      sfx.click();
+      copyTextToClipboard(getInviteUrl(state.mp.roomCode), "Invite link copied! Share with 1 friend.");
+    });
+  }
+
+  if (dom.mpCancelQuickBtn) {
+    dom.mpCancelQuickBtn.addEventListener("click", () => {
+      sfx.click();
+      const wasConnected = state.mp.status === "connected";
+      cancelOnlineLobby(wasConnected ? "Left the room." : "Lobby cancelled.");
+    });
+  }
+
+  if (dom.mpCancelRoomBtn) {
+    dom.mpCancelRoomBtn.addEventListener("click", () => {
+      sfx.click();
+      const wasConnected = state.mp.status === "connected";
+      cancelOnlineLobby(wasConnected ? "Left the room." : "Lobby cancelled.");
+    });
+  }
+
+  if (dom.mpCancelJoinBtn) {
+    dom.mpCancelJoinBtn.addEventListener("click", () => {
+      sfx.click();
+      cancelOnlineLobby("Join cancelled.");
+    });
+  }
+
+  if (dom.closeMpModalBtn) {
+    dom.closeMpModalBtn.addEventListener("click", () => {
+      dom.multiplayerModal.classList.add("hidden");
+    });
+  }
+
+  if (dom.multiplayerModal) {
+    dom.multiplayerModal.addEventListener("click", (e) => {
+      if (e.target === dom.multiplayerModal) {
+        dom.multiplayerModal.classList.add("hidden");
+      }
+    });
+  }
+
+  if (dom.mpCreateRoomBtn) {
+    dom.mpCreateRoomBtn.addEventListener("click", () => {
+      sfx.click();
+      hostOnlineRoom();
+    });
+  }
+
+  if (dom.mpCopyCodeBtn) {
+    dom.mpCopyCodeBtn.addEventListener("click", () => {
+      if (!state.mp.roomCode) return;
+      sfx.click();
+      copyTextToClipboard(state.mp.roomCode, `Room code ${state.mp.roomCode} copied!`);
+    });
+  }
+
+  if (dom.mpCopyLinkBtn) {
+    dom.mpCopyLinkBtn.addEventListener("click", () => {
+      if (!state.mp.roomCode) return;
+      sfx.click();
+      copyTextToClipboard(getInviteUrl(state.mp.roomCode), "Invite link copied! Send it to your friend.");
+    });
+  }
+
+  if (dom.mpJoinRoomBtn) {
+    dom.mpJoinRoomBtn.addEventListener("click", () => {
+      sfx.click();
+      joinOnlineRoom(dom.mpJoinCodeInput.value);
+    });
+  }
+
+  if (dom.mpJoinCodeInput) {
+    dom.mpJoinCodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        joinOnlineRoom(dom.mpJoinCodeInput.value);
+      }
+    });
+  }
+
+  if (dom.mpBackToBotBtn) {
+    dom.mpBackToBotBtn.addEventListener("click", () => {
+      sfx.click();
+      switchPlayMode("bot", false);
+    });
+  }
 
   // Rules Modal
   dom.rulesBtn.addEventListener("click", () => {
@@ -1834,7 +2890,7 @@
       });
 
       // Synchronize trigger text & options when native select changes
-      select.addEventListener("change", () => {
+      const syncSelectUi = () => {
         const curOpt = select.options[select.selectedIndex];
         if (curOpt) {
           valueSpan.textContent = curOpt.text;
@@ -1846,7 +2902,9 @@
           const check = optEl.querySelector(".opt-check");
           if (check) check.innerHTML = isSelected ? ICONS.check : "";
         });
-      });
+      };
+      select.addEventListener("change", syncSelectUi);
+      select.addEventListener("sync-ui", syncSelectUi);
 
       // Keyboard navigation
       trigger.addEventListener("keydown", (e) => {
@@ -1895,9 +2953,29 @@
   }
 
   // Boot Game
+  try {
+    const savedNick = localStorage.getItem("dos_player_name");
+    if (savedNick) {
+      state.mp.localName = savedNick;
+      if (dom.mpNameInput) dom.mpNameInput.value = savedNick;
+    } else if (dom.mpNameInput) {
+      dom.mpNameInput.value = "Player";
+    }
+  } catch (_) {}
+
   if (dom.difficultySelect) {
     dom.difficultySelect.value = state.difficulty;
   }
   initCustomSelects();
-  startNewMatch();
+
+  // Auto-open Online 1v1 lobby if opened via ?room=CODE invite link
+  const initialRoomParam = new URLSearchParams(window.location.search).get("room");
+  if (initialRoomParam && initialRoomParam.trim().length >= 4) {
+    const cleanCode = initialRoomParam.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    switchPlayMode("online", true);
+    if (dom.mpJoinCodeInput) dom.mpJoinCodeInput.value = cleanCode;
+    joinOnlineRoom(cleanCode);
+  } else {
+    startNewMatch();
+  }
 })();

@@ -40,13 +40,30 @@
       </div>
 
       <div class="controls-group">
-        <div class="select-wrap" title="Bot Intelligence">
+        <div class="select-wrap" title="Game Mode">
+          <span>Mode:</span>
+          <select id="gameModeSelect" aria-label="Game Mode">
+            <option value="bot" selected>vs Bot (AI)</option>
+            <option value="online">Online 1v1</option>
+            <option value="local">Pass &amp; Play</option>
+          </select>
+        </div>
+
+        <div class="select-wrap" id="botDifficultyWrap" title="Bot Intelligence">
           <span>Bot:</span>
           <select id="difficultySelect">
             <option value="casual" selected>Casual</option>
             <option value="smart">Smart</option>
             <option value="ruthless">Ruthless</option>
           </select>
+        </div>
+
+        <div id="mpHeaderPill" class="mp-header-pill hidden">
+          <span class="mp-status-dot" id="mpStatusDot"></span>
+          <span class="mp-room-badge" id="mpRoomBadge">Not Connected</span>
+          <button id="mpCopyLinkQuickBtn" class="mini-btn hidden" title="Copy Invite Link">Copy Link</button>
+          <button id="mpOpenLobbyBtn" class="mini-btn" title="Open Multiplayer Lobby">Lobby</button>
+          <button id="mpCancelQuickBtn" class="mini-btn danger-mini-btn hidden" title="Cancel Lobby / Leave Room">Cancel</button>
         </div>
 
         <div class="select-wrap" title="Match Length">
@@ -93,7 +110,7 @@
     <!-- Score & Status Strip -->
     <section class="status-strip">
       <div class="player-pill bot-pill" id="botScorePill">
-        <div class="avatar bot-avatar" title="DOS-Bot">
+        <div class="avatar bot-avatar" id="botAvatar" title="Opponent">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="10" rx="2"></rect>
             <circle cx="12" cy="5" r="2"></circle>
@@ -125,7 +142,7 @@
         <div class="pill-info right">
           <div class="pill-name">
             <span class="turn-chip" id="humanTurnChip">Your Turn</span>
-            <span>You</span>
+            <span id="humanName">You</span>
           </div>
           <div class="pill-stats">
             <span>Score: <strong id="humanTotalScore">0</strong><span id="goalSuffixHuman">/200</span></span>
@@ -133,7 +150,7 @@
             <span>Cards: <strong id="humanCardCount">7</strong></span>
           </div>
         </div>
-        <div class="avatar human-avatar" title="You">
+        <div class="avatar human-avatar" id="humanAvatar" title="You">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
@@ -144,10 +161,10 @@
 
     <!-- Main Felt Table -->
     <main class="table-arena">
-      <!-- Bot Hand Zone -->
+      <!-- Opponent Hand Zone -->
       <section class="zone bot-zone">
         <div class="zone-header">
-          <span class="zone-label">Bot's Hand</span>
+          <span class="zone-label" id="opponentZoneLabel">Bot's Hand</span>
           <div class="bot-alerts">
             <span id="botShoutBadge" class="shout-badge hidden">DOS!</span>
             <button id="catchBotBtn" class="catch-btn hidden">
@@ -156,11 +173,11 @@
                 <line x1="12" y1="9" x2="12" y2="13"></line>
                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
               </svg>
-              Catch Bot! (+2)
+              <span id="catchBotLabel">Catch Bot! (+2)</span>
             </button>
           </div>
         </div>
-        <div id="botHand" class="hand-row bot-hand" aria-label="Bot cards"></div>
+        <div id="botHand" class="hand-row bot-hand" aria-label="Opponent cards"></div>
       </section>
 
       <!-- Center Table Zone -->
@@ -212,7 +229,7 @@
       <section class="zone player-zone">
         <div class="zone-header">
           <div class="player-zone-left">
-            <span class="zone-label">Your Hand</span>
+            <span class="zone-label" id="playerZoneLabel">Your Hand</span>
             <span id="bonusBanner" class="bonus-banner hidden">
               <svg class="btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                 <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"></path>
@@ -299,8 +316,83 @@
           <li><strong>Wild DOS (Rainbow 2):</strong> Counts as the number <strong>2</strong> in <em>any color</em>, triggering Color Match Bonuses! (50 pts).</li>
         </ul>
         <h3>Calling "DOS!"</h3>
-        <p>When you are down to <strong>2 cards</strong>, press the glowing <strong>DOS!</strong> button before ending your turn—or the Bot can catch you for +2 penalty cards! Watch closely: if the Bot forgets to call DOS, hit <strong>Catch Bot!</strong></p>
+        <p>When you are down to <strong>2 cards</strong>, press the glowing <strong>DOS!</strong> button before ending your turn—or the opponent can catch you for +2 penalty cards! Watch closely: if your opponent forgets to call DOS, hit <strong>Catch!</strong></p>
+        <h3>Multiplayer Modes</h3>
+        <ul>
+          <li><strong>Online 1v1:</strong> Create a Room Code or share an Invite Link with a friend to play live over peer-to-peer WebRTC.</li>
+          <li><strong>Pass &amp; Play:</strong> Play 2-player on a single device with an automatic hand-privacy screen between turns.</li>
+        </ul>
       </div>
+    </div>
+  </div>
+
+  <!-- Multiplayer Lobby Modal -->
+  <div id="multiplayerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mpModalTitle">
+    <div class="modal-card mp-modal">
+      <div class="modal-header">
+        <h2 id="mpModalTitle">Online 1v1 Multiplayer</h2>
+        <button id="closeMpModalBtn" class="icon-btn" aria-label="Close multiplayer lobby">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mp-name-row">
+        <label for="mpNameInput">Your Nickname</label>
+        <input type="text" id="mpNameInput" maxlength="16" placeholder="Player" class="mp-text-input" />
+      </div>
+
+      <div class="mp-grid">
+        <div class="mp-card">
+          <h3>Host a Match</h3>
+          <p>Create a private room and send the code or link to 1 friend.</p>
+          <button id="mpCreateRoomBtn" class="primary-btn full-btn">Create Room</button>
+
+          <div id="mpCreatedRoomBox" class="mp-room-box hidden">
+            <div class="mp-code-display">
+              <span class="mp-code-label">ROOM CODE</span>
+              <strong id="mpRoomCodeText">------</strong>
+            </div>
+            <div class="mp-room-actions">
+              <button id="mpCopyCodeBtn" class="ghost-btn">Copy Code</button>
+              <button id="mpCopyLinkBtn" class="primary-btn">Copy Invite Link</button>
+            </div>
+            <div id="mpHostStatus" class="mp-status-text">Waiting for friend to join...</div>
+            <button id="mpCancelRoomBtn" class="danger-ghost-btn full-btn">Cancel Lobby</button>
+          </div>
+        </div>
+
+        <div class="mp-card">
+          <h3>Join a Match</h3>
+          <p>Enter your friend's 6-character Room Code to connect.</p>
+          <input type="text" id="mpJoinCodeInput" maxlength="8" placeholder="e.g. A7K9P2" class="mp-text-input mp-code-input" spellcheck="false" />
+          <button id="mpJoinRoomBtn" class="primary-btn full-btn">Join Room</button>
+          <button id="mpCancelJoinBtn" class="danger-ghost-btn full-btn hidden">Cancel Join</button>
+          <div id="mpJoinStatus" class="mp-status-text"></div>
+        </div>
+      </div>
+
+      <div class="mp-footer-bar">
+        <span class="mp-hint">Tip: You can also switch to <strong>Pass &amp; Play</strong> for local 2P on one screen.</span>
+        <button id="mpBackToBotBtn" class="ghost-btn">Play vs Bot Instead</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pass & Play Privacy Curtain -->
+  <div id="passDeviceModal" class="modal-backdrop pass-curtain hidden" role="dialog" aria-modal="true" aria-labelledby="passDeviceTitle">
+    <div class="modal-card compact-modal">
+      <div class="pass-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+      </div>
+      <h2 id="passDeviceTitle">Pass Device to Player 2</h2>
+      <p id="passDeviceSubtitle">Keep cards hidden until Player 2 is ready.</p>
+      <button id="revealHandBtn" class="primary-btn large-btn">Reveal My Cards</button>
     </div>
   </div>
 
