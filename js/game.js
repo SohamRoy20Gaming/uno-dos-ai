@@ -2533,7 +2533,19 @@
 
         const ddBg = `rgba(${Math.round(c.r * 0.2)}, ${Math.round(c.g * 0.2)}, ${Math.round(c.b * 0.2)}, 0.95)`;
         const ddBorder = `rgba(${Math.min(255, c.r + 65)}, ${Math.min(255, c.g + 65)}, ${Math.min(255, c.b + 65)}, 0.45)`;
-        const ddAccent = `rgb(${Math.min(255, c.r + 80)}, ${Math.min(255, c.g + 80)}, ${Math.min(255, c.b + 80)})`;
+        let accR = Math.min(255, c.r + 80);
+        let accG = Math.min(255, c.g + 80);
+        let accB = Math.min(255, c.b + 80);
+        // Ensure theme text/border accent remains bright enough to read on dark felt
+        const accLuma = 0.299 * accR + 0.587 * accG + 0.114 * accB;
+        if (accLuma < 145) {
+          const boost = (145 - accLuma) / Math.max(1, 255 - accLuma);
+          accR = Math.round(accR + (255 - accR) * boost);
+          accG = Math.round(accG + (255 - accG) * boost);
+          accB = Math.round(accB + (255 - accB) * boost);
+        }
+        const ddAccent = `rgb(${accR}, ${accG}, ${accB})`;
+        const ddAccentRgb = `${accR}, ${accG}, ${accB}`;
         const ddHover = `rgba(${c.r}, ${c.g}, ${c.b}, 0.22)`;
         const ddActive = `rgba(${c.r}, ${c.g}, ${c.b}, 0.38)`;
         const ddShadow = `0 14px 34px rgba(${Math.round(c.r * 0.12)}, ${Math.round(c.g * 0.12)}, ${Math.round(c.b * 0.12)}, 0.8)`;
@@ -2541,6 +2553,8 @@
         const ddTriggerHover = `rgba(${c.r}, ${c.g}, ${c.b}, 0.18)`;
         const ddFocus = `rgba(${Math.min(255, c.r + 60)}, ${Math.min(255, c.g + 60)}, ${Math.min(255, c.b + 60)}, 0.35)`;
 
+        document.body.style.setProperty("--accent-gold", ddAccent);
+        document.body.style.setProperty("--accent-gold-rgb", ddAccentRgb);
         document.body.style.setProperty("--dropdown-bg", ddBg);
         document.body.style.setProperty("--dropdown-border", ddBorder);
         document.body.style.setProperty("--dropdown-text", "#ffffff");
@@ -2556,6 +2570,8 @@
         if (customDot) customDot.style.background = customHex;
       }
     } else {
+      document.body.style.removeProperty("--accent-gold");
+      document.body.style.removeProperty("--accent-gold-rgb");
       document.body.style.removeProperty("--felt-center");
       document.body.style.removeProperty("--felt-edge");
       document.body.style.removeProperty("--bg-deep");
