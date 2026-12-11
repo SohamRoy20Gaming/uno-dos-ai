@@ -105,6 +105,9 @@
     botDifficultyWrap: document.getElementById("botDifficultyWrap"),
     difficultySelect: document.getElementById("difficultySelect"),
     matchGoalSelect: document.getElementById("matchGoalSelect"),
+    customGoalBox: document.getElementById("customGoalBox"),
+    customGoalInput: document.getElementById("customGoalInput"),
+    applyCustomGoalBtn: document.getElementById("applyCustomGoalBtn"),
     bgThemeSelect: document.getElementById("bgThemeSelect"),
     customColorBox: document.getElementById("customColorBox"),
     customColorInput: document.getElementById("customColorInput"),
@@ -157,7 +160,8 @@
     playerHand: document.getElementById("playerHand"),
     bonusBanner: document.getElementById("bonusBanner"),
     clearSelectionBtn: document.getElementById("clearSelectionBtn"),
-    sortHandBtn: document.getElementById("sortHandBtn"),
+    sortColorBtn: document.getElementById("sortColorBtn"),
+    sortNumberBtn: document.getElementById("sortNumberBtn"),
 
     wildNumModal: document.getElementById("wildNumModal"),
     wildNumGrid: document.getElementById("wildNumGrid"),
@@ -643,12 +647,25 @@
     } catch (_) {}
   }
 
+  function syncGoalUiFromState() {
+    if (!dom.matchGoalSelect) return;
+    if (state.matchGoal === "single") {
+      dom.matchGoalSelect.value = "single";
+      if (dom.customGoalBox) dom.customGoalBox.classList.add("hidden");
+    } else if (state.matchGoal === 100 || state.matchGoal === 200) {
+      dom.matchGoalSelect.value = String(state.matchGoal);
+      if (dom.customGoalBox) dom.customGoalBox.classList.add("hidden");
+    } else {
+      dom.matchGoalSelect.value = "custom";
+      if (dom.customGoalBox) dom.customGoalBox.classList.remove("hidden");
+      if (dom.customGoalInput) dom.customGoalInput.value = String(state.matchGoal);
+    }
+    dom.matchGoalSelect.dispatchEvent(new Event("sync-ui"));
+  }
+
   function applyGuestSnapshot(snap) {
     state.matchGoal = snap.matchGoal;
-    if (dom.matchGoalSelect) {
-      dom.matchGoalSelect.value = snap.matchGoal === 200 ? "200" : "single";
-      dom.matchGoalSelect.dispatchEvent(new Event("sync-ui"));
-    }
+    syncGoalUiFromState();
     state.scores = snap.scores;
     state.names = snap.names;
     state.roundNumber = snap.roundNumber;
@@ -1059,16 +1076,16 @@
     }
     setLastAction(`Round ${state.roundNumber} started! Match Center Row piles by number.`);
 
-    sortHand(state.hands.p1);
+    sortHandByColor(state.hands.p1);
     if (state.playMode !== "bot") {
-      sortHand(state.hands.p2);
+      sortHandByColor(state.hands.p2);
     }
 
     render();
     syncStateToGuest();
   }
 
-  function sortHand(hand) {
+  function sortHandByColor(hand) {
     const colorOrder = { red: 0, blue: 1, green: 2, yellow: 3, wild: 4 };
     const kindOrder = { number: 0, wildNum: 1, wildDos: 2 };
     hand.sort((a, b) => {
@@ -1079,6 +1096,22 @@
         return kindOrder[a.kind] - kindOrder[b.kind];
       }
       return (a.value ?? 99) - (b.value ?? 99);
+    });
+  }
+
+  function sortHandByNumber(hand) {
+    const colorOrder = { red: 0, blue: 1, green: 2, yellow: 3, wild: 4 };
+    const kindOrder = { number: 0, wildDos: 1, wildNum: 2 };
+    hand.sort((a, b) => {
+      const valA = a.value ?? 99;
+      const valB = b.value ?? 99;
+      if (valA !== valB) {
+        return valA - valB;
+      }
+      if (kindOrder[a.kind] !== kindOrder[b.kind]) {
+        return kindOrder[a.kind] - kindOrder[b.kind];
+      }
+      return colorOrder[a.color] - colorOrder[b.color];
     });
   }
 
@@ -1858,6 +1891,7 @@
     }
 
     const oppSide = otherSide(mySide);
+    const goalSuffix = state.matchGoal === "single" ? "" : ` / ${state.matchGoal}`;
     dom.scoreBreakdown.innerHTML = `
       <div class="score-row highlight">
         <span>Round Points Earned (${winnerName})</span>
@@ -1865,11 +1899,11 @@
       </div>
       <div class="score-row">
         <span>${state.playMode === "local" ? state.names[mySide] : "Your"} Total Score</span>
-        <span>${state.scores[mySide]}${state.matchGoal === 200 ? " / 200" : ""}</span>
+        <span>${state.scores[mySide]}${goalSuffix}</span>
       </div>
       <div class="score-row">
         <span>${state.names[oppSide]} Total Score</span>
-        <span>${state.scores[oppSide]}${state.matchGoal === 200 ? " / 200" : ""}</span>
+        <span>${state.scores[oppSide]}${goalSuffix}</span>
       </div>
     `;
 
@@ -1886,8 +1920,8 @@
 
     const isMatchOver =
       state.matchGoal === "single" ||
-      state.scores.p1 >= 200 ||
-      state.scores.p2 >= 200;
+      state.scores.p1 >= state.matchGoal ||
+      state.scores.p2 >= state.matchGoal;
 
     state.roundResult = {
       winner: winnerSide,
@@ -1915,8 +1949,8 @@
     dom.roundOverModal.classList.add("hidden");
     const isMatchOver =
       state.matchGoal === "single" ||
-      state.scores.p1 >= 200 ||
-      state.scores.p2 >= 200;
+      state.scores.p1 >= state.matchGoal ||
+      state.scores.p2 >= state.matchGoal;
     if (isMatchOver) {
       startNewMatch();
     } else {
@@ -2007,9 +2041,12 @@
     dom.botTotalScore.textContent = String(state.scores[oppSide]);
     dom.humanTotalScore.textContent = String(state.scores[mySide]);
 
-    const goalText = state.matchGoal === 200 ? "/200" : "";
+    const goalText = state.matchGoal === "single" ? "" : `/${state.matchGoal}`;
     dom.goalSuffixBot.textContent = goalText;
     dom.goalSuffixHuman.textContent = goalText;
+
+    if (dom.customGoalInput) dom.customGoalInput.disabled = isRemoteGuest();
+    if (dom.applyCustomGoalBtn) dom.applyCustomGoalBtn.disabled = isRemoteGuest();
 
     const waitingOnline = isOnlineWaiting();
     const isMyTurn =
@@ -2312,17 +2349,107 @@
     showToast(`Bot difficulty set to ${e.target.options[e.target.selectedIndex].text}`);
   });
 
-  dom.matchGoalSelect.addEventListener("change", (e) => {
-    const newGoal = e.target.value === "200" ? 200 : "single";
+  function parseCustomGoalValue(raw) {
+    const num = Math.round(Number(raw));
+    if (!Number.isFinite(num) || num < 10 || num > 9999) return null;
+    return num;
+  }
+
+  function saveGoalPreference(goal) {
+    try {
+      localStorage.setItem("dos_match_goal", String(goal));
+      if (typeof goal === "number" && goal !== 100 && goal !== 200) {
+        localStorage.setItem("dos_custom_goal", String(goal));
+      }
+    } catch (_) {}
+  }
+
+  function commitCustomGoal() {
     if (isRemoteGuest()) {
       showToast("Only the Room Host can change match goal.", "warn");
-      dom.matchGoalSelect.value = state.matchGoal === 200 ? "200" : "single";
-      dom.matchGoalSelect.dispatchEvent(new Event("sync-ui"));
+      syncGoalUiFromState();
       return;
     }
-    state.matchGoal = newGoal;
-    startNewMatch();
+    const parsed = parseCustomGoalValue(dom.customGoalInput?.value);
+    if (!parsed) {
+      showToast("Enter a goal between 10 and 9999 points.", "warn");
+      if (dom.customGoalInput) dom.customGoalInput.focus();
+      return;
+    }
+    dom.customGoalInput.value = String(parsed);
+    state.matchGoal = parsed;
+    saveGoalPreference(parsed);
+    sfx.click();
+    showToast(`Match goal set to First to ${parsed} pts`, "gold");
+    if (state.playMode !== "online" || state.mp.status === "connected") {
+      startNewMatch();
+    } else {
+      render();
+    }
+  }
+
+  dom.matchGoalSelect.addEventListener("change", (e) => {
+    const val = e.target.value;
+    if (isRemoteGuest()) {
+      showToast("Only the Room Host can change match goal.", "warn");
+      syncGoalUiFromState();
+      return;
+    }
+    if (val === "custom") {
+      if (dom.customGoalBox) dom.customGoalBox.classList.remove("hidden");
+      let savedCustom = 300;
+      try {
+        const stored = parseCustomGoalValue(localStorage.getItem("dos_custom_goal"));
+        if (stored) savedCustom = stored;
+      } catch (_) {}
+      const targetVal =
+        typeof state.matchGoal === "number" && state.matchGoal !== 100 && state.matchGoal !== 200
+          ? state.matchGoal
+          : parseCustomGoalValue(dom.customGoalInput?.value) || savedCustom;
+      if (dom.customGoalInput) {
+        dom.customGoalInput.value = String(targetVal);
+        setTimeout(() => {
+          dom.customGoalInput.focus();
+          dom.customGoalInput.select();
+        }, 60);
+      }
+      state.matchGoal = targetVal;
+      saveGoalPreference(targetVal);
+      if (state.playMode !== "online" || state.mp.status === "connected") {
+        startNewMatch();
+      } else {
+        render();
+      }
+      return;
+    }
+
+    if (dom.customGoalBox) dom.customGoalBox.classList.add("hidden");
+    state.matchGoal = val === "single" ? "single" : Number(val);
+    saveGoalPreference(state.matchGoal);
+    showToast(
+      state.matchGoal === "single"
+        ? "Match goal set to 1 Round"
+        : `Match goal set to First to ${state.matchGoal} pts`
+    );
+    if (state.playMode !== "online" || state.mp.status === "connected") {
+      startNewMatch();
+    } else {
+      render();
+    }
   });
+
+  if (dom.applyCustomGoalBtn) {
+    dom.applyCustomGoalBtn.addEventListener("click", commitCustomGoal);
+  }
+
+  if (dom.customGoalInput) {
+    dom.customGoalInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        commitCustomGoal();
+      }
+    });
+  }
 
   // --- Background Theme Switcher ---
   function parseColorToHex(str) {
@@ -2586,12 +2713,23 @@
     render();
   });
 
-  dom.sortHandBtn.addEventListener("click", () => {
-    const mySide = getViewerSide();
-    sortHand(state.hands[mySide]);
-    sfx.click();
-    render();
-  });
+  if (dom.sortColorBtn) {
+    dom.sortColorBtn.addEventListener("click", () => {
+      const mySide = getViewerSide();
+      sortHandByColor(state.hands[mySide]);
+      sfx.click();
+      render();
+    });
+  }
+
+  if (dom.sortNumberBtn) {
+    dom.sortNumberBtn.addEventListener("click", () => {
+      const mySide = getViewerSide();
+      sortHandByNumber(state.hands[mySide]);
+      sfx.click();
+      render();
+    });
+  }
 
   // Next Round / New Match Modal
   dom.nextRoundBtn.addEventListener("click", () => {
@@ -2961,12 +3099,21 @@
     } else if (dom.mpNameInput) {
       dom.mpNameInput.value = "Player";
     }
+
+    const savedGoal = localStorage.getItem("dos_match_goal");
+    if (savedGoal === "single") {
+      state.matchGoal = "single";
+    } else if (savedGoal) {
+      const numGoal = parseCustomGoalValue(savedGoal);
+      if (numGoal) state.matchGoal = numGoal;
+    }
   } catch (_) {}
 
   if (dom.difficultySelect) {
     dom.difficultySelect.value = state.difficulty;
   }
   initCustomSelects();
+  syncGoalUiFromState();
 
   // Auto-open Online 1v1 lobby if opened via ?room=CODE invite link
   const initialRoomParam = new URLSearchParams(window.location.search).get("room");

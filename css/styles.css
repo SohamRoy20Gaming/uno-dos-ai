@@ -663,6 +663,52 @@ body {
   color: #f87171;
 }
 
+/* Custom Goal Input Box */
+.custom-goal-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--dropdown-trigger-bg, rgba(9, 25, 21, 0.78));
+  border: 1px solid var(--dropdown-border, var(--panel-border));
+  border-radius: 9px;
+  padding: 3px 5px 3px 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.custom-goal-box:focus-within {
+  border-color: var(--dropdown-accent, var(--accent-gold));
+  box-shadow: 0 0 0 2px var(--dropdown-focus-ring, rgba(251, 191, 36, 0.25));
+}
+
+.custom-goal-input {
+  width: 58px;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 800;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.custom-goal-input::-webkit-outer-spin-button,
+.custom-goal-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.custom-goal-unit {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.custom-goal-apply {
+  padding: 3px 8px;
+}
+
 button {
   font-family: inherit;
 }
@@ -1957,7 +2003,8 @@ body[data-theme="liquid-glass"] .center-zone {
 
 body[data-theme="liquid-glass"] .select-wrap,
 body[data-theme="liquid-glass"] .mp-header-pill,
-body[data-theme="liquid-glass"] .mp-card {
+body[data-theme="liquid-glass"] .mp-card,
+body[data-theme="liquid-glass"] .custom-goal-box {
   background: rgba(255, 255, 255, 0.09);
   border-color: rgba(255, 255, 255, 0.26);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);

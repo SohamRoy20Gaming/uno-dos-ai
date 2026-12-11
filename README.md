@@ -73,7 +73,7 @@ When you are down to **2 cards** in your hand, you **must** press the glowing **
   - Toggle sound on/off anytime with the topbar audio control.
 
 - **📱 Responsive & Tactile UI**:
-  - Card hover animations, selection indicators, staged match undo (`↩ Undo`), and hand sorting (`⇅ Sort Hand`).
+  - Card hover animations, selection indicators, staged match undo (`↩ Undo`), and hand sorting (`Sort by Color` & `Sort by Number`).
   - Fluid mobile and desktop layout with touch-friendly interaction.
 
 ---

@@ -70,8 +70,16 @@
           <span>Goal:</span>
           <select id="matchGoalSelect">
             <option value="single">1 Round</option>
+            <option value="100">First to 100 pts</option>
             <option value="200" selected>First to 200 pts</option>
+            <option value="custom">Custom Goal...</option>
           </select>
+        </div>
+
+        <div class="custom-goal-box hidden" id="customGoalBox" title="Enter target score (10–9999 pts)">
+          <input type="number" id="customGoalInput" value="300" min="10" max="9999" step="10" class="custom-goal-input" aria-label="Custom target score" />
+          <span class="custom-goal-unit">pts</span>
+          <button type="button" id="applyCustomGoalBtn" class="mini-btn custom-goal-apply" title="Apply Custom Goal">Set</button>
         </div>
 
         <div class="select-wrap" title="Table Background Color">
@@ -239,12 +247,19 @@
           </div>
           <div class="player-zone-tools">
             <button id="clearSelectionBtn" class="mini-btn hidden">Clear Selection</button>
-            <button id="sortHandBtn" class="mini-btn" title="Sort your hand by color and number">
+            <button id="sortColorBtn" class="mini-btn" title="Sort your hand by color">
               <svg class="btn-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 15l5 5 5-5"></path>
-                <path d="M7 9l5-5 5 5"></path>
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3v9l6.4 6.4"></path>
               </svg>
-              Sort Hand
+              Sort by Color
+            </button>
+            <button id="sortNumberBtn" class="mini-btn" title="Sort your hand by number">
+              <svg class="btn-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 17l6-6 4 4 6-6"></path>
+                <path d="M16 9h4v4"></path>
+              </svg>
+              Sort by Number
             </button>
           </div>
         </div>
