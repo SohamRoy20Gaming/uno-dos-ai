@@ -374,6 +374,14 @@
               <button id="mpCopyCodeBtn" class="ghost-btn">Copy Code</button>
               <button id="mpCopyLinkBtn" class="primary-btn">Copy Invite Link</button>
             </div>
+            <div id="mpQrWrap" class="mp-qr-card">
+              <div id="mpQrCode" class="mp-qr-frame" role="img" aria-label="QR code to join room" title="Click to copy invite link"></div>
+              <div class="mp-qr-info">
+                <span class="mp-qr-title">Scan QR to Join</span>
+                <p class="mp-qr-desc">Point a phone camera at this QR code to join the lobby.</p>
+                <button id="mpQrZoomBtn" type="button" class="mini-btn mp-qr-zoom-btn">Enlarge QR</button>
+              </div>
+            </div>
             <div id="mpHostStatus" class="mp-status-text">Waiting for friend to join...</div>
             <button id="mpCancelRoomBtn" class="danger-ghost-btn full-btn">Cancel Lobby</button>
           </div>
@@ -381,8 +389,8 @@
 
         <div class="mp-card">
           <h3>Join a Match</h3>
-          <p>Enter your friend's 6-character Room Code to connect.</p>
-          <input type="text" id="mpJoinCodeInput" maxlength="8" placeholder="e.g. A7K9P2" class="mp-text-input mp-code-input" spellcheck="false" />
+          <p>Enter your friend's 6-character Room Code or paste an invite link to connect.</p>
+          <input type="text" id="mpJoinCodeInput" maxlength="128" placeholder="e.g. A7K9P2" class="mp-text-input mp-code-input" spellcheck="false" autocomplete="off" />
           <button id="mpJoinRoomBtn" class="primary-btn full-btn">Join Room</button>
           <button id="mpCancelJoinBtn" class="danger-ghost-btn full-btn hidden">Cancel Join</button>
           <div id="mpJoinStatus" class="mp-status-text"></div>

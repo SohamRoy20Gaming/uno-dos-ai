@@ -184,6 +184,9 @@
     mpRoomCodeText: document.getElementById("mpRoomCodeText"),
     mpCopyCodeBtn: document.getElementById("mpCopyCodeBtn"),
     mpCopyLinkBtn: document.getElementById("mpCopyLinkBtn"),
+    mpQrWrap: document.getElementById("mpQrWrap"),
+    mpQrCode: document.getElementById("mpQrCode"),
+    mpQrZoomBtn: document.getElementById("mpQrZoomBtn"),
     mpHostStatus: document.getElementById("mpHostStatus"),
     mpCancelRoomBtn: document.getElementById("mpCancelRoomBtn"),
     mpJoinCodeInput: document.getElementById("mpJoinCodeInput"),
@@ -520,25 +523,89 @@
     }
   }
 
-  // --- PeerJS Online 1v1 Networking ---
+  // --- PeerJS & QR Code Loaders ---
+  function loadExternalScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(`Failed to load ${src}`));
+      document.head.appendChild(s);
+    });
+  }
+
   let peerJsLoadPromise = null;
   function loadPeerJs() {
     if (typeof window.Peer !== "undefined") return Promise.resolve();
     if (peerJsLoadPromise) return peerJsLoadPromise;
 
-    const loadScript = (src) =>
-      new Promise((resolve, reject) => {
-        const s = document.createElement("script");
-        s.src = src;
-        s.async = true;
-        s.onload = () => resolve();
-        s.onerror = () => reject(new Error(`Failed to load ${src}`));
-        document.head.appendChild(s);
-      });
-
-    peerJsLoadPromise = loadScript("https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js")
-      .catch(() => loadScript("https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"));
+    peerJsLoadPromise = loadExternalScript("https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js")
+      .catch(() => loadExternalScript("https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"));
     return peerJsLoadPromise;
+  }
+
+  let qrLibLoadPromise = null;
+  function loadQrLib() {
+    if (typeof window.qrcode === "function") return Promise.resolve();
+    if (qrLibLoadPromise) return qrLibLoadPromise;
+
+    qrLibLoadPromise = loadExternalScript("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js")
+      .catch(() => loadExternalScript("https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"))
+      .catch(() => loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"));
+    return qrLibLoadPromise;
+  }
+
+  function buildQrSvg(text) {
+    const qr = window.qrcode(0, "M");
+    qr.addData(text);
+    qr.make();
+    const count = qr.getModuleCount();
+    const margin = 2;
+    const size = count + margin * 2;
+    let d = "";
+    for (let r = 0; r < count; r++) {
+      for (let c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) {
+          d += `M${c + margin},${r + margin}h1v1h-1z`;
+        }
+      }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" aria-hidden="true"><rect width="100%" height="100%" fill="#ffffff"/><path d="${d}" fill="#090d16"/></svg>`;
+  }
+
+  function resetLobbyQr() {
+    if (dom.mpQrCode) dom.mpQrCode.innerHTML = "";
+    if (dom.mpQrWrap) dom.mpQrWrap.classList.remove("expanded");
+    if (dom.mpQrZoomBtn) dom.mpQrZoomBtn.textContent = "Enlarge QR";
+  }
+
+  async function renderLobbyQrCode(inviteUrl, attemptToken) {
+    if (!dom.mpQrCode) return;
+    dom.mpQrCode.innerHTML = '<span class="mp-qr-status">Generating QR...</span>';
+    try {
+      await loadQrLib();
+      if (attemptToken !== state.mp.attemptToken || typeof window.qrcode !== "function") return;
+      dom.mpQrCode.innerHTML = buildQrSvg(inviteUrl);
+    } catch (_) {
+      if (attemptToken !== state.mp.attemptToken) return;
+      dom.mpQrCode.innerHTML = '<span class="mp-qr-status">QR unavailable offline</span>';
+    }
+  }
+
+  function extractRoomCode(rawInput) {
+    const trimmed = (rawInput || "").trim();
+    if (!trimmed) return "";
+    try {
+      if (trimmed.includes("://") || trimmed.includes("room=")) {
+        const parsed = new URL(
+          trimmed.startsWith("http") ? trimmed : `https://dummy.local/${trimmed.replace(/^\/+/, "")}`
+        );
+        const param = parsed.searchParams.get("room");
+        if (param) return param.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      }
+    } catch (_) {}
+    return trimmed.toUpperCase().replace(/[^A-Z0-9]/g, "");
   }
 
   function generateRoomCode() {
@@ -580,6 +647,7 @@
 
     if (dom.mpCreatedRoomBox) dom.mpCreatedRoomBox.classList.add("hidden");
     if (dom.mpRoomCodeText) dom.mpRoomCodeText.textContent = "------";
+    resetLobbyQr();
     if (dom.mpHostStatus) {
       dom.mpHostStatus.className = "mp-status-text";
       dom.mpHostStatus.textContent = "";
@@ -784,6 +852,8 @@
 
     dom.mpCreatedRoomBox.classList.remove("hidden");
     dom.mpRoomCodeText.textContent = code;
+    resetLobbyQr();
+    renderLobbyQrCode(getInviteUrl(code), myAttempt);
     dom.mpHostStatus.className = "mp-status-text";
     dom.mpHostStatus.textContent = "Connecting to PeerJS network...";
     dom.mpCreateRoomBtn.disabled = true;
@@ -870,7 +940,7 @@
   }
 
   async function joinOnlineRoom(rawCode) {
-    const code = (rawCode || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const code = extractRoomCode(rawCode);
     if (code.length < 4) {
       dom.mpJoinStatus.className = "mp-status-text err";
       dom.mpJoinStatus.textContent = "Please enter a valid Room Code.";
@@ -2847,6 +2917,23 @@
       if (!state.mp.roomCode) return;
       sfx.click();
       copyTextToClipboard(getInviteUrl(state.mp.roomCode), "Invite link copied! Send it to your friend.");
+    });
+  }
+
+  if (dom.mpQrCode) {
+    dom.mpQrCode.addEventListener("click", () => {
+      if (!state.mp.roomCode) return;
+      sfx.click();
+      copyTextToClipboard(getInviteUrl(state.mp.roomCode), "Invite link copied from QR!");
+    });
+  }
+
+  if (dom.mpQrZoomBtn) {
+    dom.mpQrZoomBtn.addEventListener("click", () => {
+      if (!dom.mpQrWrap) return;
+      sfx.click();
+      const expanded = dom.mpQrWrap.classList.toggle("expanded");
+      dom.mpQrZoomBtn.textContent = expanded ? "Shrink QR" : "Enlarge QR";
     });
   }
 
