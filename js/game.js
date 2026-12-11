@@ -194,6 +194,13 @@
     mpCancelJoinBtn: document.getElementById("mpCancelJoinBtn"),
     mpJoinStatus: document.getElementById("mpJoinStatus"),
     mpBackToBotBtn: document.getElementById("mpBackToBotBtn"),
+    mpUnreadBadge: document.getElementById("mpUnreadBadge"),
+    mpChatCard: document.getElementById("mpChatCard"),
+    mpChatStatusBadge: document.getElementById("mpChatStatusBadge"),
+    mpChatMessages: document.getElementById("mpChatMessages"),
+    mpQuickChatBar: document.getElementById("mpQuickChatBar"),
+    mpChatInput: document.getElementById("mpChatInput"),
+    mpChatSendBtn: document.getElementById("mpChatSendBtn"),
 
     passDeviceModal: document.getElementById("passDeviceModal"),
     passDeviceTitle: document.getElementById("passDeviceTitle"),
@@ -247,6 +254,8 @@
       localName: "Player",
       attemptToken: 0,
       connectTimeout: null,
+      chatMessages: [],
+      unreadChat: 0,
     },
   };
 
@@ -640,6 +649,9 @@
     state.mp.role = null;
     state.mp.roomCode = "";
     state.mp.status = "idle";
+    state.mp.chatMessages = [];
+    state.mp.unreadChat = 0;
+    renderLobbyChatMessages();
   }
 
   function cancelOnlineLobby(toastMsg = "Lobby cancelled.") {
@@ -678,6 +690,176 @@
     if (toastMsg) {
       showToast(toastMsg);
     }
+  }
+
+  // --- Lobby Chat System ---
+  function formatChatTime(ts) {
+    try {
+      return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function syncLobbyChatUi() {
+    const isConnected = state.playMode === "online" && state.mp.status === "connected";
+
+    if (dom.mpChatStatusBadge) {
+      dom.mpChatStatusBadge.className = "mp-chat-badge";
+      if (isConnected) {
+        dom.mpChatStatusBadge.classList.add("online");
+        dom.mpChatStatusBadge.textContent = "Live";
+      } else if (state.mp.status === "waiting") {
+        dom.mpChatStatusBadge.classList.add("waiting");
+        dom.mpChatStatusBadge.textContent = "Waiting...";
+      } else if (state.mp.status === "connecting") {
+        dom.mpChatStatusBadge.classList.add("waiting");
+        dom.mpChatStatusBadge.textContent = "Connecting...";
+      } else {
+        dom.mpChatStatusBadge.textContent = "Not Connected";
+      }
+    }
+
+    if (dom.mpChatInput) {
+      dom.mpChatInput.disabled = !isConnected;
+      dom.mpChatInput.placeholder = isConnected
+        ? "Type a message to your friend..."
+        : "Connect to a room to chat...";
+    }
+    if (dom.mpChatSendBtn) {
+      dom.mpChatSendBtn.disabled = !isConnected;
+    }
+    if (dom.mpQuickChatBar) {
+      dom.mpQuickChatBar.querySelectorAll(".mp-quick-chip").forEach((btn) => {
+        btn.disabled = !isConnected;
+      });
+    }
+
+    if (dom.mpUnreadBadge) {
+      const showBadge =
+        state.playMode === "online" &&
+        state.mp.unreadChat > 0 &&
+        dom.multiplayerModal?.classList.contains("hidden");
+      dom.mpUnreadBadge.textContent = state.mp.unreadChat > 99 ? "99+" : String(state.mp.unreadChat);
+      dom.mpUnreadBadge.classList.toggle("hidden", !showBadge);
+    }
+  }
+
+  function renderLobbyChatMessages() {
+    if (!dom.mpChatMessages) return;
+    dom.mpChatMessages.innerHTML = "";
+
+    if (!state.mp.chatMessages || state.mp.chatMessages.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "mp-chat-empty";
+      empty.textContent = "Create or join a room to chat live with your friend.";
+      dom.mpChatMessages.appendChild(empty);
+      syncLobbyChatUi();
+      return;
+    }
+
+    state.mp.chatMessages.forEach((msg) => {
+      const row = document.createElement("div");
+      row.className = `mp-chat-msg ${msg.kind}`;
+
+      if (msg.kind === "system") {
+        row.textContent = msg.text;
+      } else {
+        const meta = document.createElement("div");
+        meta.className = "mp-chat-meta";
+
+        const senderEl = document.createElement("span");
+        senderEl.textContent = msg.sender;
+
+        const timeEl = document.createElement("span");
+        timeEl.textContent = formatChatTime(msg.ts);
+
+        meta.appendChild(senderEl);
+        meta.appendChild(timeEl);
+
+        const body = document.createElement("div");
+        body.className = "mp-chat-text";
+        body.textContent = msg.text;
+
+        row.appendChild(meta);
+        row.appendChild(body);
+      }
+
+      dom.mpChatMessages.appendChild(row);
+    });
+
+    dom.mpChatMessages.scrollTop = dom.mpChatMessages.scrollHeight;
+    syncLobbyChatUi();
+  }
+
+  function appendLobbyChatMessage(entry) {
+    state.mp.chatMessages.push(entry);
+    if (state.mp.chatMessages.length > 100) {
+      state.mp.chatMessages.shift();
+    }
+    renderLobbyChatMessages();
+  }
+
+  function addSystemChatMessage(text) {
+    appendLobbyChatMessage({ kind: "system", text, ts: Date.now() });
+  }
+
+  function openMultiplayerModal() {
+    if (!dom.multiplayerModal) return;
+    dom.multiplayerModal.classList.remove("hidden");
+    state.mp.unreadChat = 0;
+    renderLobbyChatMessages();
+    if (state.mp.status === "connected" && dom.mpChatInput) {
+      setTimeout(() => dom.mpChatInput.focus(), 40);
+    }
+  }
+
+  function sendLobbyChatMessage(rawText) {
+    if (state.playMode !== "online" || state.mp.status !== "connected" || !state.mp.conn || !state.mp.conn.open) {
+      showToast("Connect to a room to send chat messages.", "warn");
+      return;
+    }
+
+    const inputText = rawText !== undefined ? rawText : dom.mpChatInput?.value || "";
+    const text = String(inputText).trim().slice(0, 200);
+    if (!text) return;
+
+    const typedNick = (dom.mpNameInput?.value || "").trim();
+    const sender = typedNick && typedNick !== "Player" ? typedNick : state.mp.localName || "You";
+    const ts = Date.now();
+
+    try {
+      state.mp.conn.send({ type: "chat", sender, text, ts });
+    } catch (_) {
+      showToast("Failed to send chat message.", "warn");
+      return;
+    }
+
+    appendLobbyChatMessage({ kind: "mine", sender, text, ts });
+    if (rawText === undefined && dom.mpChatInput) {
+      dom.mpChatInput.value = "";
+      dom.mpChatInput.focus();
+    }
+    sfx.click();
+  }
+
+  function handleIncomingChatMessage(data) {
+    if (!data || typeof data.text !== "string") return;
+    const text = data.text.trim().slice(0, 200);
+    if (!text) return;
+
+    const fallbackOpp = state.names[otherSide(getViewerSide())] || "Friend";
+    const sender = (typeof data.sender === "string" && data.sender.trim().slice(0, 20)) || fallbackOpp;
+    const ts = typeof data.ts === "number" ? data.ts : Date.now();
+
+    const modalHidden = dom.multiplayerModal?.classList.contains("hidden");
+    if (modalHidden) {
+      state.mp.unreadChat += 1;
+      showToast(`${sender}: ${text}`, "gold");
+    }
+
+    appendLobbyChatMessage({ kind: "theirs", sender, text, ts });
+    sfx.play();
   }
 
   function buildSnapshotForGuest() {
@@ -858,6 +1040,7 @@
     dom.mpHostStatus.textContent = "Connecting to PeerJS network...";
     dom.mpCreateRoomBtn.disabled = true;
     render();
+    addSystemChatMessage(`Room ${code} created. Waiting for friend to join...`);
 
     try {
       await loadPeerJs();
@@ -896,11 +1079,14 @@
             state.names.p2 = incomingName === state.names.p1 ? `${incomingName} (2)` : incomingName;
             dom.mpHostStatus.className = "mp-status-text ok";
             dom.mpHostStatus.textContent = `${state.names.p2} joined! Starting match...`;
+            addSystemChatMessage(`${state.names.p2} joined the lobby! Chat is live.`);
             dom.multiplayerModal.classList.add("hidden");
             showToast(`${state.names.p2} connected!`, "gold");
             startNewMatch();
           } else if (data.type === "action") {
             handleRemoteGuestAction(data);
+          } else if (data.type === "chat") {
+            handleIncomingChatMessage(data);
           }
         });
 
@@ -909,6 +1095,7 @@
           if (state.playMode === "online" && state.mp.conn === conn) {
             state.mp.status = "disconnected";
             state.mp.conn = null;
+            addSystemChatMessage("Opponent disconnected.");
             showToast("Opponent disconnected.", "warn");
             setLastAction("Opponent disconnected. Open Lobby to start a new room.");
             render();
@@ -965,6 +1152,7 @@
     dom.mpJoinStatus.className = "mp-status-text";
     dom.mpJoinStatus.textContent = `Connecting to room ${code}...`;
     render();
+    addSystemChatMessage(`Connecting to room ${code}...`);
 
     try {
       await loadPeerJs();
@@ -1001,6 +1189,7 @@
           dom.mpJoinStatus.className = "mp-status-text ok";
           dom.mpJoinStatus.textContent = "Connected! Syncing table...";
           conn.send({ type: "hello", name: state.mp.localName });
+          addSystemChatMessage(`Connected to room ${code}! Chat is live.`);
           dom.multiplayerModal.classList.add("hidden");
           showToast(`Joined room ${code}!`, "gold");
           render();
@@ -1010,6 +1199,8 @@
           if (myAttempt !== state.mp.attemptToken || !data || typeof data !== "object") return;
           if (data.type === "state_sync") {
             applyGuestSnapshot(data.snapshot);
+          } else if (data.type === "chat") {
+            handleIncomingChatMessage(data);
           } else if (data.type === "toast") {
             showToast(data.msg, data.variant);
           } else if (data.type === "sfx" && sfx[data.sound]) {
@@ -1039,6 +1230,7 @@
             state.mp.status = "disconnected";
             state.mp.conn = null;
             if (dom.mpCancelJoinBtn) dom.mpCancelJoinBtn.classList.add("hidden");
+            addSystemChatMessage("Disconnected from host.");
             showToast("Disconnected from host.", "warn");
             setLastAction("Host disconnected. Open Lobby to join another room.");
             render();
@@ -2078,6 +2270,7 @@
         }
       }
     }
+    syncLobbyChatUi();
 
     // Player Pills & Avatars
     if (dom.botAvatar) {
@@ -2397,7 +2590,7 @@
       setLastAction("Create or join an Online 1v1 room to play with a friend.");
       render();
       if (openLobbyIfOnline) {
-        dom.multiplayerModal.classList.remove("hidden");
+        openMultiplayerModal();
       }
     } else if (newMode === "local") {
       showToast("Switched to Pass & Play (2P)");
@@ -2778,7 +2971,7 @@
   dom.newGameBtn.addEventListener("click", () => {
     sfx.click();
     if (state.playMode === "online" && state.mp.status !== "connected") {
-      dom.multiplayerModal.classList.remove("hidden");
+      openMultiplayerModal();
       return;
     }
     dom.roundOverModal.classList.add("hidden");
@@ -2848,7 +3041,43 @@
   if (dom.mpOpenLobbyBtn) {
     dom.mpOpenLobbyBtn.addEventListener("click", () => {
       sfx.click();
-      dom.multiplayerModal.classList.remove("hidden");
+      openMultiplayerModal();
+    });
+  }
+
+  if (dom.mpNameInput) {
+    dom.mpNameInput.addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      if (val) {
+        state.mp.localName = val;
+        if (val !== "Player") {
+          try { localStorage.setItem("dos_player_name", val); } catch (_) {}
+        }
+      }
+    });
+  }
+
+  if (dom.mpChatSendBtn) {
+    dom.mpChatSendBtn.addEventListener("click", () => {
+      sendLobbyChatMessage();
+    });
+  }
+
+  if (dom.mpChatInput) {
+    dom.mpChatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        sendLobbyChatMessage();
+      }
+    });
+  }
+
+  if (dom.mpQuickChatBar) {
+    dom.mpQuickChatBar.addEventListener("click", (e) => {
+      const chip = e.target.closest(".mp-quick-chip");
+      if (!chip || chip.disabled) return;
+      const msg = chip.getAttribute("data-chat");
+      if (msg) sendLobbyChatMessage(msg);
     });
   }
 

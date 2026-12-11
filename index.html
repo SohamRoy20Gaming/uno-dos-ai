@@ -62,7 +62,7 @@
           <span class="mp-status-dot" id="mpStatusDot"></span>
           <span class="mp-room-badge" id="mpRoomBadge">Not Connected</span>
           <button id="mpCopyLinkQuickBtn" class="mini-btn hidden" title="Copy Invite Link">Copy Link</button>
-          <button id="mpOpenLobbyBtn" class="mini-btn" title="Open Multiplayer Lobby">Lobby</button>
+          <button id="mpOpenLobbyBtn" class="mini-btn" title="Open Multiplayer Lobby">Lobby <span id="mpUnreadBadge" class="mp-unread-badge hidden">0</span></button>
           <button id="mpCancelQuickBtn" class="mini-btn danger-mini-btn hidden" title="Cancel Lobby / Leave Room">Cancel</button>
         </div>
 
@@ -394,6 +394,36 @@
           <button id="mpJoinRoomBtn" class="primary-btn full-btn">Join Room</button>
           <button id="mpCancelJoinBtn" class="danger-ghost-btn full-btn hidden">Cancel Join</button>
           <div id="mpJoinStatus" class="mp-status-text"></div>
+        </div>
+      </div>
+
+      <!-- Lobby Chat -->
+      <div class="mp-card mp-chat-card" id="mpChatCard">
+        <div class="mp-chat-header">
+          <div class="mp-chat-title-wrap">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <h3>Lobby Chat</h3>
+          </div>
+          <span id="mpChatStatusBadge" class="mp-chat-badge">Not Connected</span>
+        </div>
+
+        <div id="mpChatMessages" class="mp-chat-messages" aria-live="polite">
+          <div class="mp-chat-empty">Create or join a room to chat live with your friend.</div>
+        </div>
+
+        <div class="mp-quick-chat" id="mpQuickChatBar" aria-label="Quick chat replies">
+          <button type="button" class="mini-btn mp-quick-chip" data-chat="Ready!">Ready!</button>
+          <button type="button" class="mini-btn mp-quick-chip" data-chat="Good luck!">Good luck!</button>
+          <button type="button" class="mini-btn mp-quick-chip" data-chat="Nice move!">Nice move!</button>
+          <button type="button" class="mini-btn mp-quick-chip" data-chat="DOS!">DOS!</button>
+          <button type="button" class="mini-btn mp-quick-chip" data-chat="Rematch?">Rematch?</button>
+        </div>
+
+        <div class="mp-chat-input-row">
+          <input type="text" id="mpChatInput" maxlength="200" placeholder="Connect to a room to chat..." class="mp-text-input mp-chat-input" autocomplete="off" disabled />
+          <button type="button" id="mpChatSendBtn" class="primary-btn mp-chat-send-btn" disabled>Send</button>
         </div>
       </div>
 
