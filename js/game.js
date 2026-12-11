@@ -2764,8 +2764,35 @@
     return null;
   }
 
+  const THEME_CUSTOM_VARS = [
+    "--accent-gold",
+    "--accent-gold-rgb",
+    "--felt-center",
+    "--felt-edge",
+    "--bg-deep",
+    "--panel-bg",
+    "--zone-bg",
+    "--center-zone-bg",
+    "--btn-primary-bg",
+    "--btn-primary-text",
+    "--btn-primary-shadow",
+    "--btn-primary-border",
+    "--dropdown-bg",
+    "--dropdown-border",
+    "--dropdown-text",
+    "--dropdown-accent",
+    "--dropdown-item-hover",
+    "--dropdown-item-active",
+    "--dropdown-shadow",
+    "--dropdown-trigger-bg",
+    "--dropdown-trigger-hover-bg",
+    "--dropdown-focus-ring",
+  ];
+
   function applyBgTheme(theme, customHex = null) {
+    const rootStyle = document.documentElement.style;
     if (theme === "custom" && customHex) {
+      document.documentElement.removeAttribute("data-theme");
       document.body.removeAttribute("data-theme");
       const c = hexToRgb(customHex);
       if (c) {
@@ -2775,24 +2802,12 @@
         const panel = `rgba(${Math.round(c.r * 0.25)}, ${Math.round(c.g * 0.25)}, ${Math.round(c.b * 0.25)}, 0.85)`;
         const zone = `rgba(${Math.round(c.r * 0.18)}, ${Math.round(c.g * 0.18)}, ${Math.round(c.b * 0.18)}, 0.48)`;
 
-        document.body.style.setProperty("--felt-center", center);
-        document.body.style.setProperty("--felt-edge", edge);
-        document.body.style.setProperty("--bg-deep", deep);
-        document.body.style.setProperty("--panel-bg", panel);
-        document.body.style.setProperty("--zone-bg", zone);
-        document.body.style.setProperty("--center-zone-bg", `radial-gradient(circle at 50% 45%, ${center}, ${edge})`);
-
         const btnLighter = `rgb(${Math.min(255, Math.round(c.r * 1.35 + 30))}, ${Math.min(255, Math.round(c.g * 1.35 + 30))}, ${Math.min(255, Math.round(c.b * 1.35 + 30))})`;
         const btnBase = `rgb(${Math.min(255, Math.round(c.r * 1.05))}, ${Math.min(255, Math.round(c.g * 1.05))}, ${Math.min(255, Math.round(c.b * 1.05))})`;
         const lum = (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) / 255;
         const btnText = lum > 0.58 ? "#09101d" : "#ffffff";
         const btnShadow = `0 4px 16px rgba(${c.r}, ${c.g}, ${c.b}, 0.45)`;
         const btnBorder = `rgba(${Math.min(255, c.r + 60)}, ${Math.min(255, c.g + 60)}, ${Math.min(255, c.b + 60)}, 0.45)`;
-
-        document.body.style.setProperty("--btn-primary-bg", `linear-gradient(135deg, ${btnLighter}, ${btnBase})`);
-        document.body.style.setProperty("--btn-primary-text", btnText);
-        document.body.style.setProperty("--btn-primary-shadow", btnShadow);
-        document.body.style.setProperty("--btn-primary-border", btnBorder);
 
         const ddBg = `rgba(${Math.round(c.r * 0.2)}, ${Math.round(c.g * 0.2)}, ${Math.round(c.b * 0.2)}, 0.95)`;
         const ddBorder = `rgba(${Math.min(255, c.r + 65)}, ${Math.min(255, c.g + 65)}, ${Math.min(255, c.b + 65)}, 0.45)`;
@@ -2816,45 +2831,44 @@
         const ddTriggerHover = `rgba(${c.r}, ${c.g}, ${c.b}, 0.18)`;
         const ddFocus = `rgba(${Math.min(255, c.r + 60)}, ${Math.min(255, c.g + 60)}, ${Math.min(255, c.b + 60)}, 0.35)`;
 
-        document.body.style.setProperty("--accent-gold", ddAccent);
-        document.body.style.setProperty("--accent-gold-rgb", ddAccentRgb);
-        document.body.style.setProperty("--dropdown-bg", ddBg);
-        document.body.style.setProperty("--dropdown-border", ddBorder);
-        document.body.style.setProperty("--dropdown-text", "#ffffff");
-        document.body.style.setProperty("--dropdown-accent", ddAccent);
-        document.body.style.setProperty("--dropdown-item-hover", ddHover);
-        document.body.style.setProperty("--dropdown-item-active", ddActive);
-        document.body.style.setProperty("--dropdown-shadow", ddShadow);
-        document.body.style.setProperty("--dropdown-trigger-bg", ddTriggerBg);
-        document.body.style.setProperty("--dropdown-trigger-hover-bg", ddTriggerHover);
-        document.body.style.setProperty("--dropdown-focus-ring", ddFocus);
+        const themeValues = {
+          "--accent-gold": ddAccent,
+          "--accent-gold-rgb": ddAccentRgb,
+          "--felt-center": center,
+          "--felt-edge": edge,
+          "--bg-deep": deep,
+          "--panel-bg": panel,
+          "--zone-bg": zone,
+          "--center-zone-bg": `radial-gradient(circle at 50% 45%, ${center}, ${edge})`,
+          "--btn-primary-bg": `linear-gradient(135deg, ${btnLighter}, ${btnBase})`,
+          "--btn-primary-text": btnText,
+          "--btn-primary-shadow": btnShadow,
+          "--btn-primary-border": btnBorder,
+          "--dropdown-bg": ddBg,
+          "--dropdown-border": ddBorder,
+          "--dropdown-text": "#ffffff",
+          "--dropdown-accent": ddAccent,
+          "--dropdown-item-hover": ddHover,
+          "--dropdown-item-active": ddActive,
+          "--dropdown-shadow": ddShadow,
+          "--dropdown-trigger-bg": ddTriggerBg,
+          "--dropdown-trigger-hover-bg": ddTriggerHover,
+          "--dropdown-focus-ring": ddFocus,
+        };
+
+        Object.entries(themeValues).forEach(([prop, value]) => {
+          rootStyle.setProperty(prop, value);
+        });
 
         const customDot = document.querySelector('.custom-select-option[data-value="custom"] .theme-swatch-dot');
         if (customDot) customDot.style.background = customHex;
       }
     } else {
-      document.body.style.removeProperty("--accent-gold");
-      document.body.style.removeProperty("--accent-gold-rgb");
-      document.body.style.removeProperty("--felt-center");
-      document.body.style.removeProperty("--felt-edge");
-      document.body.style.removeProperty("--bg-deep");
-      document.body.style.removeProperty("--panel-bg");
-      document.body.style.removeProperty("--zone-bg");
-      document.body.style.removeProperty("--center-zone-bg");
-      document.body.style.removeProperty("--btn-primary-bg");
-      document.body.style.removeProperty("--btn-primary-text");
-      document.body.style.removeProperty("--btn-primary-shadow");
-      document.body.style.removeProperty("--btn-primary-border");
-      document.body.style.removeProperty("--dropdown-bg");
-      document.body.style.removeProperty("--dropdown-border");
-      document.body.style.removeProperty("--dropdown-text");
-      document.body.style.removeProperty("--dropdown-accent");
-      document.body.style.removeProperty("--dropdown-item-hover");
-      document.body.style.removeProperty("--dropdown-item-active");
-      document.body.style.removeProperty("--dropdown-shadow");
-      document.body.style.removeProperty("--dropdown-trigger-bg");
-      document.body.style.removeProperty("--dropdown-trigger-hover-bg");
-      document.body.style.removeProperty("--dropdown-focus-ring");
+      THEME_CUSTOM_VARS.forEach((prop) => {
+        rootStyle.removeProperty(prop);
+        document.body.style.removeProperty(prop);
+      });
+      document.documentElement.setAttribute("data-theme", theme);
       document.body.setAttribute("data-theme", theme);
     }
 

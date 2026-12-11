@@ -39,6 +39,7 @@
   --dropdown-focus-ring: rgba(52, 211, 153, 0.35);
 }
 
+html[data-theme="emerald"],
 body[data-theme="emerald"] {
   --bg-deep: #071915;
   --felt-center: #0f3b2e;
@@ -64,6 +65,7 @@ body[data-theme="emerald"] {
   --dropdown-focus-ring: rgba(52, 211, 153, 0.35);
 }
 
+html[data-theme="liquid-glass"],
 body[data-theme="liquid-glass"] {
   --bg-deep: #030712;
   --felt-center: #0d2146;
@@ -89,6 +91,9 @@ body[data-theme="liquid-glass"] {
   --dropdown-trigger-bg: rgba(255, 255, 255, 0.08);
   --dropdown-trigger-hover-bg: rgba(56, 189, 248, 0.16);
   --dropdown-focus-ring: rgba(56, 189, 248, 0.45);
+}
+
+body[data-theme="liquid-glass"] {
   background:
     radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
     radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.26) 0%, transparent 45%),
@@ -97,6 +102,7 @@ body[data-theme="liquid-glass"] {
   background-attachment: fixed;
 }
 
+html[data-theme="midnight"],
 body[data-theme="midnight"] {
   --bg-deep: #050d1a;
   --felt-center: #102a4e;
@@ -122,6 +128,7 @@ body[data-theme="midnight"] {
   --dropdown-focus-ring: rgba(59, 130, 246, 0.35);
 }
 
+html[data-theme="crimson"],
 body[data-theme="crimson"] {
   --bg-deep: #1a050d;
   --felt-center: #450d1f;
@@ -147,6 +154,7 @@ body[data-theme="crimson"] {
   --dropdown-focus-ring: rgba(244, 63, 94, 0.35);
 }
 
+html[data-theme="amethyst"],
 body[data-theme="amethyst"] {
   --bg-deep: #12071d;
   --felt-center: #33124d;
@@ -172,6 +180,7 @@ body[data-theme="amethyst"] {
   --dropdown-focus-ring: rgba(168, 85, 247, 0.35);
 }
 
+html[data-theme="charcoal"],
 body[data-theme="charcoal"] {
   --bg-deep: #090b0e;
   --felt-center: #1e232b;
@@ -197,6 +206,7 @@ body[data-theme="charcoal"] {
   --dropdown-focus-ring: rgba(255, 255, 255, 0.3);
 }
 
+html[data-theme="amber"],
 body[data-theme="amber"] {
   --bg-deep: #180f05;
   --felt-center: #42290d;
@@ -222,6 +232,7 @@ body[data-theme="amber"] {
   --dropdown-focus-ring: rgba(245, 158, 11, 0.35);
 }
 
+html[data-theme="ocean"],
 body[data-theme="ocean"] {
   --bg-deep: #041518;
   --felt-center: #0a363f;
@@ -247,6 +258,7 @@ body[data-theme="ocean"] {
   --dropdown-focus-ring: rgba(6, 182, 212, 0.35);
 }
 
+html[data-theme="pitch-black"],
 body[data-theme="pitch-black"] {
   --bg-deep: #000000;
   --felt-center: #121212;
@@ -278,6 +290,10 @@ body[data-theme="pitch-black"] {
   padding: 0;
 }
 
+html {
+  color-scheme: dark;
+}
+
 html,
 body {
   min-height: 100%;
@@ -287,6 +303,42 @@ body {
     radial-gradient(ellipse at 50% 42%, var(--felt-center) 0%, var(--felt-edge) 70%, var(--bg-deep) 100%);
   overflow-x: hidden;
   transition: background 0.3s ease;
+}
+
+/* Theme-Based Scrollbars (Universal) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+  border-radius: 99px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--dropdown-border, rgba(var(--accent-gold-rgb), 0.45));
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--dropdown-accent, var(--accent-gold));
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: var(--bg-deep);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--dropdown-accent, var(--accent-gold)) var(--bg-deep);
+  }
 }
 
 .hidden {
@@ -543,12 +595,14 @@ body {
 }
 
 .custom-select-dropdown::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--dropdown-border, rgba(var(--accent-gold-rgb), 0.45));
+  border: none;
   border-radius: 99px;
 }
 
 .custom-select-dropdown::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: var(--dropdown-accent, var(--accent-gold));
+  border: none;
 }
 
 @keyframes dropDownSlideIn {
@@ -1631,8 +1685,6 @@ button {
   line-height: 1.55;
   color: var(--dropdown-text, var(--text-main));
   opacity: 0.92;
-  scrollbar-width: thin;
-  scrollbar-color: var(--dropdown-accent, var(--accent-gold)) transparent;
 }
 
 .rules-body::-webkit-scrollbar {
@@ -1641,16 +1693,18 @@ button {
 
 .rules-body::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
+  border-radius: 99px;
 }
 
 .rules-body::-webkit-scrollbar-thumb {
-  background: var(--dropdown-border, rgba(255, 255, 255, 0.25));
-  border-radius: 6px;
+  background: var(--dropdown-border, rgba(var(--accent-gold-rgb), 0.45));
+  border: none;
+  border-radius: 99px;
 }
 
 .rules-body::-webkit-scrollbar-thumb:hover {
   background: var(--dropdown-accent, var(--accent-gold));
+  border: none;
 }
 
 .rules-body h3 {
@@ -1741,6 +1795,25 @@ button {
   max-width: 660px;
   max-height: 92vh;
   overflow-y: auto;
+}
+
+.mp-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mp-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mp-modal::-webkit-scrollbar-thumb {
+  background: var(--dropdown-border, rgba(var(--accent-gold-rgb), 0.45));
+  border: none;
+  border-radius: 99px;
+}
+
+.mp-modal::-webkit-scrollbar-thumb:hover {
+  background: var(--dropdown-accent, var(--accent-gold));
+  border: none;
 }
 
 .mp-name-row {
@@ -2014,8 +2087,6 @@ button {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--dropdown-accent, var(--accent-gold)) transparent;
 }
 
 .mp-chat-messages::-webkit-scrollbar {
@@ -2024,12 +2095,18 @@ button {
 
 .mp-chat-messages::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
+  border-radius: 99px;
 }
 
 .mp-chat-messages::-webkit-scrollbar-thumb {
-  background: var(--dropdown-border, rgba(255, 255, 255, 0.25));
-  border-radius: 6px;
+  background: var(--dropdown-border, rgba(var(--accent-gold-rgb), 0.45));
+  border: none;
+  border-radius: 99px;
+}
+
+.mp-chat-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--dropdown-accent, var(--accent-gold));
+  border: none;
 }
 
 .mp-chat-empty {
