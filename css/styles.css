@@ -102,6 +102,43 @@ body[data-theme="liquid-glass"] {
   background-attachment: fixed;
 }
 
+html[data-theme="snowdust"],
+body[data-theme="snowdust"] {
+  --bg-deep: #06101f;
+  --felt-center: #163052;
+  --felt-edge: #081426;
+  --panel-bg: rgba(14, 30, 56, 0.72);
+  --panel-border: rgba(186, 230, 253, 0.24);
+  --zone-bg: rgba(10, 24, 46, 0.44);
+  --center-zone-bg: radial-gradient(circle at 50% 42%, rgba(125, 211, 252, 0.22) 0%, rgba(30, 64, 118, 0.38) 55%, rgba(6, 16, 34, 0.68) 100%);
+  --accent-gold: #bae6fd;
+  --accent-gold-rgb: 186, 230, 253;
+  --text-main: #f8fafc;
+  --text-muted: #b6cde6;
+  --btn-primary-bg: linear-gradient(135deg, #e0f2fe, #7dd3fc);
+  --btn-primary-text: #082036;
+  --btn-primary-shadow: 0 4px 18px rgba(125, 211, 252, 0.42);
+  --btn-primary-border: rgba(255, 255, 255, 0.65);
+  --dropdown-bg: rgba(10, 23, 44, 0.92);
+  --dropdown-border: rgba(186, 230, 253, 0.4);
+  --dropdown-text: #f8fafc;
+  --dropdown-accent: #7dd3fc;
+  --dropdown-shadow: 0 16px 36px rgba(3, 9, 20, 0.8), 0 0 22px rgba(125, 211, 252, 0.22);
+  --dropdown-item-hover: rgba(125, 211, 252, 0.18);
+  --dropdown-item-active: rgba(125, 211, 252, 0.32);
+  --dropdown-trigger-bg: rgba(14, 30, 56, 0.78);
+  --dropdown-trigger-hover-bg: rgba(125, 211, 252, 0.16);
+  --dropdown-focus-ring: rgba(125, 211, 252, 0.4);
+}
+
+body[data-theme="snowdust"] {
+  background:
+    radial-gradient(circle at 20% 12%, rgba(186, 230, 253, 0.2) 0%, transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(125, 211, 252, 0.15) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 42%, #17345a 0%, #0b1930 62%, #050c1a 100%);
+  background-attachment: fixed;
+}
+
 html[data-theme="midnight"],
 body[data-theme="midnight"] {
   --bg-deep: #050d1a;
@@ -2509,6 +2546,64 @@ body[data-theme="liquid-glass"] .brand-logo-img {
 body[data-theme="liquid-glass"] .corner-credit {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ========================================================
+   Snowdust Theme Enhancements
+   ======================================================== */
+.snowdust-box {
+  display: inline-flex;
+  align-items: center;
+}
+
+.snow-shake-btn {
+  background: var(--dropdown-trigger-bg, rgba(14, 30, 56, 0.78));
+  border-color: var(--dropdown-border, rgba(186, 230, 253, 0.4));
+  color: var(--accent-gold);
+  padding: 5px 10px;
+  border-radius: 9px;
+  transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.snow-shake-btn:hover {
+  background: rgba(186, 230, 253, 0.2);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(186, 230, 253, 0.32);
+  transform: translateY(-1px);
+}
+
+.snow-shake-btn:active {
+  transform: scale(0.97);
+}
+
+body[data-theme="snowdust"] .topbar,
+body[data-theme="snowdust"] .zone,
+body[data-theme="snowdust"] .center-banner,
+body[data-theme="snowdust"] .player-pill,
+body[data-theme="snowdust"] .modal-card,
+body[data-theme="snowdust"] .action-bar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 28px rgba(3, 9, 20, 0.45);
+}
+
+body[data-theme="snowdust"] .center-zone {
+  border: 1px solid rgba(186, 230, 253, 0.3);
+  box-shadow:
+    0 16px 42px rgba(3, 9, 20, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 0 36px rgba(125, 211, 252, 0.14);
+}
+
+body[data-theme="snowdust"] .turn-banner {
+  text-shadow: 0 0 14px rgba(186, 230, 253, 0.45);
+}
+
+body[data-theme="snowdust"] .corner-credit {
+  background: rgba(14, 30, 56, 0.78);
+  border-color: rgba(186, 230, 253, 0.28);
 }
 
 /* Responsive */

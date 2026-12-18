@@ -112,6 +112,8 @@
     customColorBox: document.getElementById("customColorBox"),
     customColorInput: document.getElementById("customColorInput"),
     customColorText: document.getElementById("customColorText"),
+    snowdustControls: document.getElementById("snowdustControls"),
+    snowShakeBtn: document.getElementById("snowShakeBtn"),
     soundToggleBtn: document.getElementById("soundToggleBtn"),
     rulesBtn: document.getElementById("rulesBtn"),
     newGameBtn: document.getElementById("newGameBtn"),
@@ -563,6 +565,67 @@
       .catch(() => loadExternalScript("https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"))
       .catch(() => loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"));
     return qrLibLoadPromise;
+  }
+
+  let snowdustLoadPromise = null;
+  let snowdustGlobe = null;
+  let snowdustToken = 0;
+
+  function loadSnowdust() {
+    if (window.SnowGlobe && typeof window.SnowGlobe.snowGlobe === "function") {
+      return Promise.resolve();
+    }
+    if (snowdustLoadPromise) return snowdustLoadPromise;
+
+    snowdustLoadPromise = loadExternalScript("node_modules/snowdust/dist/snowdust.umd.js")
+      .catch(() => loadExternalScript("https://unpkg.com/snowdust@0.1.0/dist/snowdust.umd.js"))
+      .catch(() => loadExternalScript("https://cdn.jsdelivr.net/npm/snowdust@0.1.0/dist/snowdust.umd.js"));
+    return snowdustLoadPromise;
+  }
+
+  function shakeSnowdust(strength = 1) {
+    if (snowdustGlobe && typeof snowdustGlobe.shake === "function") {
+      snowdustGlobe.shake(strength);
+    }
+  }
+
+  function teardownSnowdust() {
+    snowdustToken += 1;
+    if (dom.snowdustControls) dom.snowdustControls.classList.add("hidden");
+    if (snowdustGlobe) {
+      try { snowdustGlobe.destroy(); } catch (_) {}
+      snowdustGlobe = null;
+    }
+    if (window.SnowGlobe && typeof window.SnowGlobe.destroy === "function") {
+      try { window.SnowGlobe.destroy(); } catch (_) {}
+    }
+  }
+
+  async function activateSnowdust() {
+    const token = ++snowdustToken;
+    if (dom.snowdustControls) dom.snowdustControls.classList.remove("hidden");
+    try {
+      await loadSnowdust();
+      if (token !== snowdustToken) return;
+      if (!window.SnowGlobe || typeof window.SnowGlobe.snowGlobe !== "function") return;
+      if (snowdustGlobe) {
+        try { snowdustGlobe.destroy(); } catch (_) {}
+      }
+      snowdustGlobe = window.SnowGlobe.snowGlobe({
+        count: 130,
+        color: "#f0f9ff",
+        size: [7, 22],
+        speed: 0.95,
+        wind: 0.12,
+        shake: true,
+        pileUp: true,
+        glow: true,
+        zIndex: 1500,
+        respectReducedMotion: true,
+      });
+    } catch (_) {
+      snowdustLoadPromise = null;
+    }
   }
 
   function buildQrSvg(text) {
@@ -2194,6 +2257,7 @@
 
     if (winnerSide === getViewerSide()) {
       sfx.win();
+      shakeSnowdust(0.8);
     } else {
       sfx.penalty();
     }
@@ -2872,6 +2936,12 @@
       document.body.setAttribute("data-theme", theme);
     }
 
+    if (theme === "snowdust") {
+      activateSnowdust();
+    } else {
+      teardownSnowdust();
+    }
+
     try {
       localStorage.setItem("dos_bg_theme", theme);
       if (customHex) localStorage.setItem("dos_custom_color", customHex);
@@ -2973,6 +3043,13 @@
     }
   } catch (_) {
     applyBgTheme("emerald");
+  }
+
+  if (dom.snowShakeBtn) {
+    dom.snowShakeBtn.addEventListener("click", () => {
+      sfx.click();
+      shakeSnowdust(1);
+    });
   }
 
   dom.soundToggleBtn.addEventListener("click", () => {
@@ -3221,6 +3298,7 @@
   const THEME_SWATCHES = {
     emerald: "#10b981",
     "liquid-glass": "linear-gradient(135deg, #38bdf8, #818cf8)",
+    snowdust: "linear-gradient(135deg, #e0f2fe, #7dd3fc)",
     midnight: "#3b82f6",
     crimson: "#f43f5e",
     amethyst: "#a855f7",
