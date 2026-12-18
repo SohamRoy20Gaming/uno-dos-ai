@@ -1569,6 +1569,18 @@ button {
   text-align: center;
 }
 
+.modal-backdrop:not(.pass-curtain):has(.compact-modal),
+#wildNumModal {
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.modal-backdrop:not(.pass-curtain):has(.compact-modal) .compact-modal,
+#wildNumModal .compact-modal {
+  box-shadow: var(--dropdown-shadow, 0 24px 60px rgba(0, 0, 0, 0.65)), 0 18px 46px rgba(0, 0, 0, 0.75);
+}
+
 .compact-modal h2 {
   margin-bottom: 8px;
 }
