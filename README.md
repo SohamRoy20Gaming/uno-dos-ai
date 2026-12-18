@@ -53,9 +53,10 @@ When you are down to **2 cards** in your hand, you **must** press the glowing **
   - **Ruthless**: Aggressive minimax point-denial, forces maximum draw penalties, and catches missed DOS shouts instantly.
 
 - **🎨 Dynamic Table Theme & Button Engine**:
-  - Switch between **9 curated table backgrounds**:
+  - Switch between **10 curated table backgrounds**:
     - <img src="images/swatch-emerald.svg" width="12" height="12" alt="" valign="middle" /> **Emerald Felt** *(Classic Casino Felt)*
     - <img src="images/swatch-liquid-glass.svg" width="12" height="12" alt="" valign="middle" /> **Liquid Glass** *(Frosted Glassmorphism with fluid aurora refractions)*
+    - ❄️ **Snowdust** *(Interactive winter snow globe powered by [`snowdust`](https://github.com/neetikapaliwal98/snowdust) — drifting snowflakes, bottom snow pile-up, mouse-shake swirl, **Shake Snow** button, and frosted alpine UI)*
     - <img src="images/swatch-midnight.svg" width="12" height="12" alt="" valign="middle" /> **Midnight Blue**
     - <img src="images/swatch-crimson.svg" width="12" height="12" alt="" valign="middle" /> **Royal Crimson**
     - <img src="images/swatch-amethyst.svg" width="12" height="12" alt="" valign="middle" /> **Deep Amethyst**
