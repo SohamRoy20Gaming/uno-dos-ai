@@ -3305,19 +3305,60 @@
     });
   }
 
-  // Rules Modal
+  // Rules Modal (#rules URL hash sync)
+  function openRulesModal(updateUrl = true) {
+    if (!dom.rulesModal) return;
+    dom.rulesModal.classList.remove("hidden");
+    if (updateUrl && window.location.hash.toLowerCase() !== "#rules") {
+      try {
+        history.pushState({ rulesOpen: true }, "", `${window.location.pathname}${window.location.search}#rules`);
+      } catch (_) {
+        window.location.hash = "rules";
+      }
+    }
+  }
+
+  function closeRulesModal(updateUrl = true) {
+    if (!dom.rulesModal) return;
+    dom.rulesModal.classList.add("hidden");
+    if (updateUrl && window.location.hash.toLowerCase() === "#rules") {
+      try {
+        history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      } catch (_) {
+        window.location.hash = "";
+      }
+    }
+  }
+
   dom.rulesBtn.addEventListener("click", () => {
     sfx.click();
-    dom.rulesModal.classList.remove("hidden");
+    openRulesModal(true);
   });
 
   dom.closeRulesBtn.addEventListener("click", () => {
-    dom.rulesModal.classList.add("hidden");
+    closeRulesModal(true);
   });
 
   dom.rulesModal.addEventListener("click", (e) => {
-    if (e.target === dom.rulesModal) dom.rulesModal.classList.add("hidden");
+    if (e.target === dom.rulesModal) closeRulesModal(true);
   });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && dom.rulesModal && !dom.rulesModal.classList.contains("hidden")) {
+      closeRulesModal(true);
+    }
+  });
+
+  function syncRulesFromHash() {
+    if (window.location.hash.toLowerCase() === "#rules") {
+      openRulesModal(false);
+    } else {
+      closeRulesModal(false);
+    }
+  }
+
+  window.addEventListener("hashchange", syncRulesFromHash);
+  window.addEventListener("popstate", syncRulesFromHash);
 
   // Custom Dropdowns matching Theme
   const THEME_SWATCHES = {
@@ -3566,6 +3607,11 @@
     syncLiquidGlassRefraction(true);
   }
   syncGoalUiFromState();
+
+  // Auto-open Rules Modal if URL ends with #rules
+  if (window.location.hash.toLowerCase() === "#rules") {
+    openRulesModal(false);
+  }
 
   // Auto-open Online 1v1 lobby if opened via ?room=CODE invite link
   const initialRoomParam = new URLSearchParams(window.location.search).get("room");
