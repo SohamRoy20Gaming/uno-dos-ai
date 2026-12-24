@@ -55,7 +55,7 @@ When you are down to **2 cards** in your hand, you **must** press the glowing **
 - **🎨 Dynamic Table Theme & Button Engine**:
   - Switch between **10 curated table backgrounds**:
     - <img src="images/swatch-emerald.svg" width="12" height="12" alt="" valign="middle" /> **Emerald Felt** *(Classic Casino Felt)*
-    - <img src="images/swatch-liquid-glass.svg" width="12" height="12" alt="" valign="middle" /> **Liquid Glass** *(Frosted Glassmorphism with fluid aurora refractions)*
+    - <img src="images/swatch-liquid-glass.svg" width="12" height="12" alt="" valign="middle" /> **Liquid Glass** *(Apple-style Liquid Glass following iOS 26 / macOS 26 HIG: two-layer content-vs-chrome hierarchy, specular top sheen, directional bevel rims, live SVG edge refraction via `js/refraction.js`, elevated opaque card zones, capsule controls, and accessibility fallbacks)*
     - ❄️ **Snowdust** *(Interactive winter snow globe powered by [`snowdust`](https://github.com/neetikapaliwal98/snowdust) — drifting snowflakes, bottom snow pile-up, mouse-shake swirl, **Shake Snow** button, and frosted alpine UI)*
     - <img src="images/swatch-midnight.svg" width="12" height="12" alt="" valign="middle" /> **Midnight Blue**
     - <img src="images/swatch-crimson.svg" width="12" height="12" alt="" valign="middle" /> **Royal Crimson**
@@ -65,7 +65,7 @@ When you are down to **2 cards** in your hand, you **must** press the glowing **
     - <img src="images/swatch-ocean.svg" width="12" height="12" alt="" valign="middle" /> **Teal Ocean**
     - <img src="images/swatch-pitch-black.svg" width="12" height="12" alt="" valign="middle" /> **OLED Black**
   - **Custom Color Support**: Visual color picker + hex/name text box (`#0F3B2E`, `teal`, `navy`) with automatic shade derivation.
-  - **Dynamic Theme-Matched Buttons & Dropdowns**: Action buttons (`New Game`, `End Turn`, `Next Round`) and topbar dropdown menus (`Mode`, `Bot`, `Goal`, `Background`) automatically adopt gradients, borders, backdrops, and glow shadows matching the active theme.
+  - **Dynamic Theme-Matched UI & Typography**: Action buttons (`New Game`, `End Turn`, `Next Round`), topbar dropdown menus (`Mode`, `Bot`, `Goal`, `Background`), Rules modal, Lobby Chat, and scrollbars share Apple-style capsule/rounded corners and SF/Inter system typography while adopting colors matching the active theme.
   - **Persistence**: Remembers your preferred background theme, difficulty, and sound settings in `localStorage`.
 
 - **🔊 Pure Web Audio Synth**:
@@ -88,7 +88,8 @@ uno-dos-ai/
 ├── css/
 │   └── styles.css        # Responsive styling, glassmorphism, animations, theme tokens
 ├── js/
-│   └── game.js           # Core DOS engine, Online 1v1 (PeerJS), Pass & Play, Bot AI, Web Audio synth
+│   ├── game.js           # Core DOS engine, Online 1v1 (PeerJS), Pass & Play, Bot AI, Web Audio synth
+│   └── refraction.js     # Liquid Glass SVG displacement rim refraction engine
 └── images/
     ├── favicon.ico       # Standard browser favicon
     ├── favicon.png       # PNG favicon
