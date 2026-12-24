@@ -2828,6 +2828,29 @@
     return null;
   }
 
+  const LIQUID_GLASS_CHROME_SELECTOR =
+    ".topbar, .center-banner, .player-pill, .action-bar, .modal-card, .custom-select-dropdown, .corner-credit";
+
+  function syncLiquidGlassRefraction(enabled) {
+    document.querySelectorAll(LIQUID_GLASS_CHROME_SELECTOR).forEach((el) => {
+      if (enabled) {
+        el.setAttribute("data-refract", "1");
+        el.setAttribute("data-refract-bezel", el.classList.contains("corner-credit") ? "10" : "14");
+        el.setAttribute("data-refract-blur", el.classList.contains("corner-credit") ? "10" : "12");
+        el.classList.add("lg-glass-text");
+      } else {
+        el.removeAttribute("data-refract");
+        el.removeAttribute("data-refract-bezel");
+        el.removeAttribute("data-refract-blur");
+        el.classList.remove("lg-glass-text");
+      }
+    });
+    if (window.LiquidGlassRefraction) {
+      if (enabled) window.LiquidGlassRefraction.refresh();
+      else window.LiquidGlassRefraction.clearAll();
+    }
+  }
+
   const THEME_CUSTOM_VARS = [
     "--accent-gold",
     "--accent-gold-rgb",
@@ -2941,6 +2964,8 @@
     } else {
       teardownSnowdust();
     }
+
+    syncLiquidGlassRefraction(theme === "liquid-glass");
 
     try {
       localStorage.setItem("dos_bg_theme", theme);
@@ -3297,7 +3322,7 @@
   // Custom Dropdowns matching Theme
   const THEME_SWATCHES = {
     emerald: "#10b981",
-    "liquid-glass": "linear-gradient(135deg, #38bdf8, #818cf8)",
+    "liquid-glass": "linear-gradient(135deg, #7cbbff, #0a84ff)",
     snowdust: "linear-gradient(135deg, #e0f2fe, #7dd3fc)",
     midnight: "#3b82f6",
     crimson: "#f43f5e",
@@ -3537,6 +3562,9 @@
     dom.difficultySelect.value = state.difficulty;
   }
   initCustomSelects();
+  if (document.body.getAttribute("data-theme") === "liquid-glass") {
+    syncLiquidGlassRefraction(true);
+  }
   syncGoalUiFromState();
 
   // Auto-open Online 1v1 lobby if opened via ?room=CODE invite link
